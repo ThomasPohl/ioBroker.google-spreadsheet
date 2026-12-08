@@ -44,6 +44,7 @@ This adapter can be used to automatically interact with google sheets.
 * [Create chart](docs/features/create-chart.md)
 * [Update chart](docs/features/update-chart.md)
 * [Upload a file to Google Drive](docs/features/upload.md)
+* [Help for AI agents and script authors](docs/features/help.md)
 
 
 ## Usage
@@ -112,6 +113,12 @@ https://docs.google.com/spreadsheets/d/SPREADSHEET_ID/edit
 2. The "SPREADSHEET_ID" is the long string of characters and numbers between the "/d/" and "/edit" parts of the URL.
 
 
+### Messages for scripts and AI agents
+
+`sendTo('google-spreadsheet.0', 'help', {})` answers `{ help, commands }`: `help` describes the commands with their
+parameters and results in English, for AI agents (e.g. ioBroker.pi-agent) and script authors; `commands` lists every
+command with `write` (`true` when it changes the spreadsheet or Google Drive). See [Help](docs/features/help.md).
+
 ### Blockly
 
 Use the available blocks to automatically interact with your spreadsheet.
@@ -139,6 +146,7 @@ Make sure the Service Account has adequate permissions to write to the spreadshe
 - (Thomas Pohl) Fixed upload to Google Drive (missing Drive permission scope, shared drives)
 - (Thomas Pohl) getLastRow returns 0 for an empty sheet instead of 'Message received'
 - (Thomas Pohl) Documentation updated to match the actual parameters and results
+- (Thomas Pohl) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help
 ### 1.1.0 (2026-09-28)
 - (Thomas Pohl) Adapter requires node.js >= 22 now
 - (Thomas Pohl) Added getLastRow feature to retrieve the last non-empty row

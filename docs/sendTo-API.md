@@ -34,6 +34,7 @@ sendTo('google-spreadsheet.<instance>', <command>, <message>[, callback]);
 | `createChart`    | Create a chart                            | `sheet`, `chart`, `alias?`                   | `'Message received'`       |
 | `updateChart`    | Update an existing chart                  | `sheet`, `chartId`, `chart`, `alias?`        | `'Message received'`       |
 | `upload`         | Upload a local file to Google Drive       | `source`, `target`, `parentFolder`           | `'Message received'`       |
+| `help`           | Describe all commands for AI agents       | none (`{}`)                                  | `{ help, commands }`       |
 
 On failure, every command calls the callback with `{ error: string }`.
 
@@ -43,6 +44,7 @@ On failure, every command calls the callback with `{ error: string }`.
 - `readCell` returns the raw cell value (for example `'Hello'` or `'42'`), not an object. An empty cell is reported as an error: `{ error: 'No data found' }`.
 - `readRange` returns the values as a 2D array (`[['a', 'b'], ['c', 'd']]`), not wrapped in an object.
 - `getLastRow` returns the row number as a number.
+- `help` returns `{ help, commands }`: a text description of all commands for AI agents and a list `{ command, write }` of all commands.
 - Errors are always delivered to the same callback as `{ error: string }`. Check for `result.error` before using the result.
 
 ```js
@@ -115,6 +117,7 @@ For detailed usage and examples of each command, see the following documents:
 - [Create Chart](features/create-chart.md)
 - [Update Chart](features/update-chart.md)
 - [Upload](features/upload.md)
+- [Help for AI agents](features/help.md)
 
 ---
 

@@ -2,6 +2,8 @@ import { expect } from 'chai';
 import sinon from 'sinon';
 import { SpreadsheetUtils } from '../../src/lib/google';
 import { GoogleSpreadsheet } from '../../src/main';
+import { COMMAND_REGISTRY } from '../../src/lib/commandRegistry';
+import { COMMANDS, HELP } from '../../src/lib/help';
 
 describe('GoogleSpreadsheet', () => {
     let config: any;
@@ -288,6 +290,66 @@ describe('GoogleSpreadsheet', () => {
             await new Promise(resolve => setImmediate(resolve));
             expect(instance.spreadsheet.createChart.calledOnce).to.be.true;
             expect(instance.sendTo.calledWith('tester', 'createChart', 'chart-created', callback)).to.be.true;
+        });
+    });
+
+    describe('help', () => {
+        it('answers help without configuration and without calling Google', () => {
+            const instance = createInstance({ privateKey: '', serviceAccountEmail: '', spreadsheets: [] });
+            const spy = sinon.spy(spreadsheet, 'readCell');
+
+            instance.onMessage({ command: 'help', message: {}, from: 'javascript.0', callback: 1 });
+
+            expect(instance.sendTo.calledOnce).to.be.true;
+            expect(instance.sendTo.firstCall.args[0]).to.equal('javascript.0');
+            expect(instance.sendTo.firstCall.args[1]).to.equal('help');
+            expect(instance.sendTo.firstCall.args[2]).to.deep.equal({ help: HELP, commands: COMMANDS });
+            expect(instance.sendTo.firstCall.args[3]).to.equal(1);
+            expect(spy.called).to.be.false;
+            expect(log.warn.called).to.be.false;
+        });
+
+        it('answers help also when the message is empty', () => {
+            const instance = createInstance();
+
+            instance.onMessage({ command: 'help', message: null, from: 'javascript.0', callback: 1 });
+
+            expect(instance.sendTo.firstCall.args[2]).to.deep.equal({ help: HELP, commands: COMMANDS });
+        });
+
+        it('does not answer help without callback', () => {
+            const instance = createInstance();
+
+            instance.onMessage({ command: 'help', message: {}, from: 'javascript.0' });
+
+            expect(instance.sendTo.called).to.be.false;
+            expect(log.warn.called).to.be.false;
+        });
+
+        it('lists exactly the registered commands and describes each of them', () => {
+            const names = COMMANDS.map(c => c.command);
+            const registered = ['help', ...Object.keys(COMMAND_REGISTRY)];
+
+            expect(new Set(names).size).to.equal(names.length);
+            expect([...names].sort()).to.deep.equal(registered.sort());
+            for (const { command } of COMMANDS) {
+                if (command !== 'help') {
+                    expect(HELP, command).to.include(`- ${command} {`);
+                }
+            }
+        });
+
+        it('marks only the read commands as not writing', () => {
+            const readOnly = COMMANDS.filter(c => !c.write).map(c => c.command);
+
+            expect(readOnly.sort()).to.deep.equal(['getLastRow', 'help', 'readCell', 'readRange']);
+        });
+
+        it('uses the current parameter names and keeps lines short', () => {
+            expect(HELP).not.to.match(/sheetName|cellRange|\bdata[,}?:]/);
+            for (const line of HELP.split('\n')) {
+                expect(line.length, line).to.be.at.most(120);
+            }
         });
     });
 });
