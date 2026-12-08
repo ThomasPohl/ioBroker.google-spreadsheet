@@ -159,7 +159,8 @@ class SpreadsheetUtils {
           mimeType: "application/octet-stream",
           body: filecontent
         },
-        fields: "id"
+        fields: "id",
+        supportsAllDrives: true
       }).then(() => {
         this.log.debug("Data successfully uploaded to google spreadsheet");
         resolve();

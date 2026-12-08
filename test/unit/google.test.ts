@@ -84,6 +84,20 @@ describe('SpreadsheetUtils', () => {
             initStub.restore();
         });
 
+        describe('upload', () => {
+            it('should create the file in the given Drive folder', async () => {
+                const create = sinon.stub().resolves({ data: { id: 'file1' } });
+                const driveStub = sinon.stub(utils['client'], 'getDriveClient').returns({ files: { create } });
+                const body = {};
+                await utils.upload('report.csv', 'folder123', body);
+                const args = create.firstCall.args[0];
+                expect(args.requestBody).to.deep.equal({ parents: ['folder123'], name: 'report.csv' });
+                expect(args.media.body).to.equal(body);
+                expect(args.supportsAllDrives).to.be.true;
+                driveStub.restore();
+            });
+        });
+
         describe('append', () => {
             it('should call API with correct parameters', async () => {
                 await utils.append('Sheet1', ['data1', 'data2'], 'main');

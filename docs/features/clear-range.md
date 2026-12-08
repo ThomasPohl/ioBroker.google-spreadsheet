@@ -7,10 +7,16 @@ Used API endpoint: https://developers.google.com/sheets/api/reference/rest/v4/sp
 
 The feature accepts the following parameters:
 - `sheet`: The name of the sheet.
-- `range`: The A1 range, for example `A1:C10`.
+- `range`: The A1 range, for example `A1:C10`. If the range already contains a sheet name (`Other!A1:C10`), it is used as is and `sheet` is ignored.
 - `alias` (optional): The spreadsheet alias if you have multiple spreadsheets configured.
 
-**Callback result:** `{ success: true }` on success, or `{ error: string }` on failure.
+**Callback result:** `'Message received'` on success, or `{ error: string }` on failure.
+
+Only the values are cleared; formatting stays. The deprecated names `sheetName` and `cellRange` are still accepted.
+
+## Blockly
+
+The block **clear range in [instance] sheet … range …** sends `{ sheet, range, alias }` and waits until the adapter has answered before the next block runs.
 
 ## Javascript
 

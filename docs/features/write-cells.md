@@ -2,13 +2,27 @@
 
 ➡️ See the [sendTo API documentation](../sendTo-API.md) for general usage and all available commands.
 
-With the `writeCells` block you can write values to multiple cells in your Google Spreadsheet at once.
+The write-cells feature writes values to several cells in one request. The cells can be on different sheets of the same spreadsheet.
+
+Used API endpoint: https://developers.google.com/sheets/api/reference/rest/v4/spreadsheets.values/batchUpdate
+
+## Parameters
+
+- `cells`: Array of objects with the following properties:
+  - `sheet`: Name of the sheet
+  - `cell`: Cell address in A1 notation (e.g. `A1`)
+  - `value`: Value to write
+- `alias` (optional): The spreadsheet alias if you have multiple spreadsheets configured.
+
+The deprecated names `sheetName` and `data` are still accepted in the entries of `cells`. All entries are checked before anything is written; if one entry is missing a field or has an invalid cell address, nothing is written.
+
+**Callback result:** `'Message received'` on success, or `{ error: string }` on failure.
 
 ## Blockly
 
 ![Blockly](../img/blockly-write-cells.png)
 
-Use the block **write cells to [instance] cells** and add one or more cell blocks.  
+Use the block **write cells to [instance] cells** and add one or more cell blocks.
 Each cell block lets you specify:
 - **Sheet**: The name of the sheet
 - **Cell**: The cell address (e.g. `A1`)
@@ -19,39 +33,17 @@ Example Blockly setup:
   - Sheet: `Log`, Cell: `A1`, Data: `Hello`
   - Sheet: `Log`, Cell: `B1`, Data: `World`
 
+Unlike most other blocks, this block does not wait for the adapter's answer before the next block runs.
+
 ## JavaScript
 
-You can also call the function directly:
-
 ```javascript
-sendTo("google-spreadsheet.0", "writeCells", {
+sendTo('google-spreadsheet.0', 'writeCells', {
     cells: [
-        { sheetName: "Log", cell: "A1", data: "Hello" },
-        { sheetName: "Log", cell: "B1", data: "World" }
-    ]
+        { sheet: 'Log', cell: 'A1', value: 'Temperature' },
+        { sheet: 'Log', cell: 'B1', value: 22.5 },
+    ],
 });
 ```
 
-## Parameters
-
-- **instance**: The instance of your google-spreadsheet adapter.
-- **cells**: Array of objects with the following properties:
-  - **sheetName**: Name of the sheet
-  - **cell**: Cell address (e.g. `A1`)
-  - **data**: Value to write
-- **alias** (optional): The spreadsheet alias if you have multiple spreadsheets configured.
-
-**Callback result:** `{ success: true }` on success, or `{ error: string }` on failure.
-
-## Example
-
-```javascript
-sendTo("google-spreadsheet.0", "writeCells", {
-    cells: [
-        { sheetName: "Log", cell: "A1", data: "Temperature" },
-        { sheetName: "Log", cell: "B1", data: 22.5 }
-    ]
-});
-```
-
-This will write "Temperature" to cell A1 and 22.5 to cell B1 in the sheet "Log".
+This writes "Temperature" to cell A1 and 22.5 to cell B1 in the sheet "Log".

@@ -31,7 +31,8 @@ export class GoogleClient {
                     client_email: this.config.serviceAccountEmail,
                     private_key: this.formatPrivateKey(this.config.privateKey),
                 },
-                scopes: ['https://www.googleapis.com/auth/spreadsheets'],
+                // drive.files.create needs a Drive scope; the spreadsheets scope is not sufficient.
+                scopes: ['https://www.googleapis.com/auth/drive'],
             });
             this.driveClient = google.drive({ version: 'v3', auth });
         }

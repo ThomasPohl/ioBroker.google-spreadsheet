@@ -112,7 +112,9 @@ class GoogleSpreadsheet extends utils.Adapter {
                     .handler(this.spreadsheet, this.log, obj)
                     .then((result: any) => {
                         if (obj.callback) {
-                            this.sendTo(obj.from, obj.command, result ? result : 'Message received', obj.callback);
+                            // Only commands without a result get the placeholder; keep falsy results such as 0 (getLastRow).
+                            const response = result === undefined || result === null ? 'Message received' : result;
+                            this.sendTo(obj.from, obj.command, response, obj.callback);
                         }
                     })
                     .catch((error: Error) => {

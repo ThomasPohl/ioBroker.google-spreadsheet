@@ -45,10 +45,11 @@ export function handleWriteCells(
     const messageData: Record<string, any> = message.message as Record<string, any>;
     const cells = messageData.cells;
     const alias = messageData.alias;
-    if (!cells) {
+    if (!Array.isArray(cells) || cells.length === 0) {
         log.error("Missing parameter for writeCells: 'cells'");
         return Promise.reject(new Error('Missing parameters for writeCells'));
     }
+    const normalizedCells: Array<{ sheet: string; cell: string; value: any }> = [];
     for (const cellObj of cells) {
         const normalized = normalizeLegacyMessage(cellObj);
         const sheet = preferValue(normalized.sheet, normalized.sheetName) as string | undefined;
@@ -61,10 +62,9 @@ export function handleWriteCells(
             log.error(`Invalid cell pattern ${normalized.cell}. Expected: A1`);
             return Promise.reject(new Error(`Invalid cell pattern ${normalized.cell}. Expected: A1`));
         }
-        normalized.sheet = sheet;
-        normalized.value = value;
+        normalizedCells.push({ sheet, cell: normalized.cell, value });
     }
-    return spreadsheet.writeCells(cells, alias);
+    return spreadsheet.writeCells(normalizedCells, alias);
 }
 
 /**

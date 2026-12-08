@@ -45,8 +45,34 @@ describe('cellHandlers', () => {
             alias: 'main',
         };
         const result = await handleWriteCells(spreadsheet, log, obj);
-        expect(spreadsheet.writeCells.calledWith(obj.message.cells, 'main')).to.be.true;
+        expect(spreadsheet.writeCells.calledOnce).to.be.true;
+        expect(spreadsheet.writeCells.firstCall.args).to.deep.equal([
+            [
+                { sheet: 'Sheet1', cell: 'A1', value: 1 },
+                { sheet: 'Sheet1', cell: 'A2', value: 2 },
+            ],
+            'main',
+        ]);
         expect(result).to.equal('writeCellsResult');
+    });
+
+    it('handleWriteCells passes current field names through unchanged', async () => {
+        obj.message = {
+            cells: [{ sheet: 'Data', cell: 'B3', value: 'x', extra: true }],
+        };
+        await handleWriteCells(spreadsheet, log, obj);
+        expect(spreadsheet.writeCells.firstCall.args[0]).to.deep.equal([{ sheet: 'Data', cell: 'B3', value: 'x' }]);
+    });
+
+    it('handleWriteCells rejects an empty cells array', async () => {
+        obj.message = { cells: [] };
+        try {
+            await handleWriteCells(spreadsheet, log, obj);
+            expect.fail('should have rejected');
+        } catch (e: any) {
+            expect(e.message).to.equal('Missing parameters for writeCells');
+        }
+        expect(spreadsheet.writeCells.called).to.be.false;
     });
 
     it('handleReadCell calls spreadsheet.readCell', async () => {

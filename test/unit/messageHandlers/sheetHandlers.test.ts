@@ -41,6 +41,12 @@ describe('sheetHandlers', () => {
         expect(spreadsheet.deleteRows.calledWith('Sheet1', 1, 2, 'main')).to.be.true;
     });
 
+    it('handleDeleteRows accepts the legacy rows array sent by old Blockly scripts', async () => {
+        obj.message = { sheet: 'Sheet1', rows: [3, 5], alias: 'main' };
+        await handleDeleteRows(spreadsheet, log, obj);
+        expect(spreadsheet.deleteRows.calledWith('Sheet1', 3, 5, 'main')).to.be.true;
+    });
+
     it('handleCreateSheet calls spreadsheet.createSheet', async () => {
         obj.message = { sheetName: 'Sheet1', alias: 'main' };
         const result = await handleCreateSheet(spreadsheet, log, obj);
@@ -60,6 +66,18 @@ describe('sheetHandlers', () => {
         const result = await handleDeleteSheets(spreadsheet, log, obj);
         expect(spreadsheet.deleteSheets.calledWith(['Sheet1', 'Sheet2'], 'main')).to.be.true;
         expect(result).to.equal('deleteSheetsResult');
+    });
+
+    it('handleDeleteSheets accepts sheets', async () => {
+        obj.message = { sheets: ['A', 'B'], alias: 'main' };
+        await handleDeleteSheets(spreadsheet, log, obj);
+        expect(spreadsheet.deleteSheets.calledWith(['A', 'B'], 'main')).to.be.true;
+    });
+
+    it('handleDeleteSheets accepts the legacy sheet array sent by old Blockly scripts', async () => {
+        obj.message = { sheet: ['A', 'B'], alias: 'main' };
+        await handleDeleteSheets(spreadsheet, log, obj);
+        expect(spreadsheet.deleteSheets.calledWith(['A', 'B'], 'main')).to.be.true;
     });
 
     it('handleDuplicateSheet calls spreadsheet.duplicateSheet', async () => {

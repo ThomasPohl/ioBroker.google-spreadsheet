@@ -45,8 +45,10 @@ export function handleDeleteRows(
     return new Promise<void>((resolve, reject) => {
         const messageData: Record<string, any> = normalizeLegacyMessage(message.message as Record<string, any>);
         const sheet = preferValue(messageData.sheet, messageData.sheetName) as string | undefined;
-        const start = messageData.start;
-        const end = messageData.end;
+        // Blockly blocks generated before 1.1.1 sent `rows: [start, end]`; keep those scripts working.
+        const legacyRows = Array.isArray(messageData.rows) ? messageData.rows : [];
+        const start = preferValue(messageData.start, legacyRows[0]);
+        const end = preferValue(messageData.end, legacyRows[1]);
         const alias = messageData.alias;
         if (!sheet || typeof start !== 'number' || typeof end !== 'number') {
             log.error("Missing parameters for deleteRows: 'sheet', 'start', 'end'");
@@ -129,7 +131,11 @@ export function handleDeleteSheets(
         return spreadsheet.deleteSheets(message.message as string[], null);
     }
     const messageData: Record<string, any> = normalizeLegacyMessage(message.message as Record<string, any>);
-    const sheets = preferValue(messageData.sheets, messageData.sheetNames) as string[] | undefined;
+    // Blockly blocks generated before 1.1.1 sent the list as `sheet`; keep those scripts working.
+    const legacySheets = Array.isArray(messageData.sheet) ? messageData.sheet : undefined;
+    const sheets = preferValue(preferValue(messageData.sheets, messageData.sheetNames), legacySheets) as
+        | string[]
+        | undefined;
     const alias = messageData.alias;
     if (!sheets) {
         log.error("Missing parameter for deleteSheets: 'sheets'");

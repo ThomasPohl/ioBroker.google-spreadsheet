@@ -121,15 +121,14 @@ Blockly.Blocks['createSheet_mutator_catch'] = {
 
 Blockly.JavaScript.forBlock['google-spreadsheet.createSheet'] = function (block) {
     const { instance, alias } = getInstanceAndAlias(block);
-    let sheetName = Blockly.JavaScript.valueToCode(block, 'SHEET_NAME', Blockly.JavaScript.ORDER_ATOMIC);
-    sheetName = sheetName.replace(/^['"]|['"]$/g, '');
+    const sheetName = Blockly.JavaScript.valueToCode(block, 'SHEET_NAME', Blockly.JavaScript.ORDER_ATOMIC) || "''";
     const statements_do = Blockly.JavaScript.statementToCode(block, 'DO');
     // Generate error and success statements
     let catchCode = '';
     if (block.getInput('CATCH')) {
         catchCode = Blockly.JavaScript.statementToCode(block, 'CATCH');
     }
-    let code = `sendTo("google-spreadsheet${instance}", "createSheet", {sheet: "${sheetName}", alias: "${alias}"}, async function (res) {\n`;
+    let code = `sendTo("google-spreadsheet${instance}", "createSheet", {sheet: ${sheetName}, alias: "${alias}"}, async function (res) {\n`;
     code += `  if (res && res.error) {\n${catchCode}  } else {\n${statements_do}  }\n`;
     code += '});\n';
     return code;

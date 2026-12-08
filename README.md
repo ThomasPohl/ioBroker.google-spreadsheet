@@ -43,6 +43,7 @@ This adapter can be used to automatically interact with google sheets.
 * [Set cell format](docs/features/set-cell-format.md)
 * [Create chart](docs/features/create-chart.md)
 * [Update chart](docs/features/update-chart.md)
+* [Upload a file to Google Drive](docs/features/upload.md)
 
 
 ## Usage
@@ -88,9 +89,14 @@ Open the spreadsheet you want to interact with and share it with the email addre
 
 Add the following information to the configuration of your adapter instance in ioBroker:
 
-- **Spreadsheet ID** - You can find the ID in the URL of your spreadsheet.
 - **Service Account** - The email address of the service account you created.
 - **Private Key** - Open the downloaded JSON file, and locate the private key within the file. Copy only the part starting with "-----BEGIN PRIVATE KEY-----."
+- **Spreadsheets** - A table with one row per spreadsheet:
+  - **Default** - Mark exactly one spreadsheet as default. It is used when a command has no `alias` or an unknown one.
+  - **Alias** - A short name of your choice, for example `main` or `energy`. Pass it as `alias` in `sendTo`, or pick it in the instance dropdown of the Blockly blocks.
+  - **Spreadsheet ID** - You can find the ID in the URL of your spreadsheet (see below).
+
+Configurations from versions before 1.0.0 with a single "Spreadsheet ID" field are migrated automatically into a default entry of this table.
 
 ![Settings](docs/img/settings.png)
 
@@ -115,7 +121,7 @@ Use the available blocks to automatically interact with your spreadsheet.
 ## Troubleshooting
 
 ### Error while sending data to Google Sheets:Error: error:0909006C:PEM routines:get_name:no start line
-When copying the private key into the configuration, make sure there are no \n. If there are \n in the key, please replace the with normal line breaks
+When copying the private key into the configuration, make sure there are no \n. If there are \n in the key, please replace them with normal line breaks
 
 ### Error while sending data to Google Sheets:Error: The caller does not have permission
 Make sure the Service Account has adequate permissions to write to the spreadsheet. Refer to the "Grant Access to the Spreadsheet" section above.
@@ -126,6 +132,13 @@ Make sure the Service Account has adequate permissions to write to the spreadshe
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (Thomas Pohl) Fixed Blockly blocks "delete rows" and "delete sheets", which were rejected by the adapter
+- (Thomas Pohl) Fixed Blockly block "create sheet" with a variable or expression as sheet name
+- (Thomas Pohl) Fixed writeCells with the deprecated fields sheetName/data
+- (Thomas Pohl) Fixed upload to Google Drive (missing Drive permission scope, shared drives)
+- (Thomas Pohl) getLastRow returns 0 for an empty sheet instead of 'Message received'
+- (Thomas Pohl) Documentation updated to match the actual parameters and results
 ### 1.1.0 (2026-09-28)
 - (Thomas Pohl) Adapter requires node.js >= 22 now
 - (Thomas Pohl) Added getLastRow feature to retrieve the last non-empty row

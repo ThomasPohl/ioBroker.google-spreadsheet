@@ -10,10 +10,10 @@ Used API endpoint: https://developers.google.com/sheets/api/reference/rest/v4/sp
 The feature accepts the following parameters:
 - `source`: The name of the sheet to be duplicated.
 - `target`: The name of the new sheet.
-- `index`: The position where the new sheet should be inserted.
+- `index`: The position (0-based) where the new sheet is inserted. `0` puts it first; `-1` appends it after the last sheet.
 - `alias` (optional): The spreadsheet alias if you have multiple spreadsheets configured.
 
-**Callback result:** `{ success: true }` on success, or `{ error: string }` on failure.
+**Callback result:** `'Message received'` on success, or `{ error: string }` on failure.
 
 ## Blockly
 
@@ -31,7 +31,7 @@ You can add an error handler using the gear icon (mutator, drag & drop). Stateme
   - The statements in the block are only executed on success.
   - The statements in the error handler are only executed on error.
 
-The parameters `source`, `target`, `index`, and optional `alias` are passed as usual.
+The parameters `source`, `target`, `index`, and optional `alias` are passed as usual. If the position input is left empty, the block sends `index: -1`, so the copy is added at the end.
 
 ### Example
 
@@ -52,14 +52,12 @@ sendTo(
 
 ## Javascript
 
-The given code snippet duplicates a sheet in the spreadsheet with the specified source sheet name, target sheet name, and index.
+The following code duplicates the sheet `originalName` as `newName` and inserts it at position 3:
 
 ```javascript
-sendTo(
-  "google-spreadsheet", 
-  "duplicateSheet", {  
-    "source": "originalName",
-    "target": "newName",
-    "index": 3
-  }
-);
+sendTo('google-spreadsheet.0', 'duplicateSheet', {
+    source: 'originalName',
+    target: 'newName',
+    index: 3,
+});
+```

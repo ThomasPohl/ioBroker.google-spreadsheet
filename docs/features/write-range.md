@@ -7,11 +7,17 @@ Used API endpoint: https://developers.google.com/sheets/api/reference/rest/v4/sp
 
 The feature accepts the following parameters:
 - `sheet`: The name of the sheet.
-- `range`: The A1 range, for example `A1:B10`.
-- `values`: A 2D array such as `[['a', 'b'], ['c', 'd']]`.
+- `range`: The A1 range, for example `A1:B10`. If the range already contains a sheet name (`Other!A1:B10`), it is used as is and `sheet` is ignored.
+- `values`: A 2D array such as `[['a', 'b'], ['c', 'd']]`. A one-dimensional array is written as one row, a single value as one cell.
 - `alias` (optional): The spreadsheet alias if you have multiple spreadsheets configured.
 
-**Callback result:** `{ success: true }` on success, or `{ error: string }` on failure.
+**Callback result:** `'Message received'` on success, or `{ error: string }` on failure.
+
+The deprecated names `sheetName`, `cellRange` and `data` are still accepted. Values are written with `USER_ENTERED`, so Google parses them like typed input.
+
+## Blockly
+
+The block **write range to [instance] sheet … range … values …** sends `{ sheet, range, values, alias }`. Connect a list of lists to **values**; the toolbox entry already contains a nested list as an example. The block waits until the adapter has answered before the next block runs.
 
 ## Javascript
 
