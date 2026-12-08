@@ -7,13 +7,17 @@ Used API endpoint: https://developers.google.com/sheets/api/reference/rest/v4/sp
 
 The feature accepts the following parameters:
 - `sheet`: The name of the sheet.
-- `range`: The A1 range, for example `A1:B5`.
+- `range`: The A1 range, for example `A1:B5`, or a single cell such as `E5`. Do not add a sheet name here; the sheet always comes from `sheet`. A range like `Sheet1!A1:B5` is rejected with `Invalid cell range`.
 - `format`: Formatting options such as `backgroundColor`, `textFormat`, `horizontalAlignment`, `verticalAlignment`, and `numberFormat`.
 - `alias` (optional): The spreadsheet alias if you have multiple spreadsheets configured.
 
-In Blockly, enter `format` as a JSON object in the format block, for example `{"backgroundColor":{"red":1,"green":0,"blue":0},"textFormat":{"bold":true}}`.
+The deprecated names `sheetName` and `cellRange` are still accepted.
 
-**Callback result:** `{ success: true }` on success, or `{ error: string }` on failure.
+## Blockly
+
+The block **set format for range in [instance] sheet … range … format …** sends `{ sheet, range, format, alias }` and waits until the adapter has answered before the next block runs. The **format** input comes with a format block where you enter the format as JSON text, for example `{"backgroundColor":{"red":1,"green":0,"blue":0},"textFormat":{"bold":true}}`. You can also connect any block that returns an object.
+
+**Callback result:** `'Message received'` on success, or `{ error: string }` on failure.
 
 ## Javascript
 

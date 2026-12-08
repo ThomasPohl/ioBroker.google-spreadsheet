@@ -1,34 +1,34 @@
 # Read Cell
 
 ➡️ See the [sendTo API documentation](../sendTo-API.md) for general usage and all available commands.
-The read cell feature allows you to read data from a specific cell in a Google spreadsheet.
+
+The read cell feature reads the value of a single cell.
 
 Used API endpoint: https://developers.google.com/sheets/api/reference/rest/v4/spreadsheets.values/get
 
-
 The feature accepts the following parameters:
-- `sheetName`: The name of the sheet.
-- `cell`: The cell address (e.g. `A1`).
+- `sheet`: The name of the sheet.
+- `cell`: The cell address in A1 notation, e.g. `A1`. Only a single cell is allowed; `Sheet1!A1` or ranges such as `A1:B2` are rejected. Use [Read Range](read-range.md) for more than one cell.
 - `alias` (optional): The spreadsheet alias if you have multiple spreadsheets configured.
 
-**Callback result:** `{ value: any }` with the cell value, or `{ error: string }` on failure.
+The deprecated name `sheetName` is still accepted.
+
+**Callback result:** The formatted cell value as Google shows it (usually a string, e.g. `'42'`), not wrapped in an object. If the cell is empty, the callback receives `{ error: 'No data found' }`. Other failures also return `{ error: string }`.
 
 ## Blockly
 
 ![Blockly](../img/blockly-read-cell.png)
 
-In Blockly, the parameters `sheetName` and `cell` are combined to form the range-parameter for the Google API. The range-parameter can accept a sheet name and a cell in A1 notation. For instance, you can use 'Sheet1!A1' to target a specific cell.
+The block **read from [instance] sheet … cell …** returns the cell value. Enter the sheet name in **sheet** and only the cell address (e.g. `A1`) in **cell**. If the adapter reports an error, for example because the cell is empty, the block returns the error object `{ error }` instead of a value.
 
 ## Javascript
 
-The given code snippet reads data from a specific cell in the spreadsheet.
-
 ```javascript
-sendTo(
-  "google-spreadsheet", 
-  "readCell", {  
-    "sheetName": "nameOfTab", 
-    "cell": "A1"
-  },
-  (response)=>{console.log(response);}
-);
+sendTo('google-spreadsheet.0', 'readCell', { sheet: 'nameOfTab', cell: 'A1' }, response => {
+    if (response && response.error) {
+        console.error(response.error);
+    } else {
+        console.log(response);
+    }
+});
+```

@@ -1,6 +1,5 @@
 # sendTo API for ioBroker.google-spreadsheet
 
-
 This document describes the `sendTo` API for the ioBroker adapter **google-spreadsheet**. The API uses the `command` parameter to distinguish between different spreadsheet operations. Each command expects a specific payload. The callback is optional and can be used to receive the result of the operation.
 
 ## Usage
@@ -16,50 +15,83 @@ sendTo('google-spreadsheet.<instance>', <command>, <message>[, callback]);
 
 ## Supported Commands
 
-| Command         | Description                                 | Required Parameters                | Result / Callback Response |
-|-----------------|---------------------------------------------|-------------------------------------|---------------------------|
-| `append`        | Append data to a sheet                      | `sheetName`, `data`, `alias?`      | `{ success: true }` on success, or `{ error: string }` on failure |
-| `deleteRows`    | Delete rows from a sheet                    | `sheetName`, `start`, `end`, `alias?` | `{ success: true }` on success, or `{ error: string }` on failure |
-| `createSheet`   | Create a new sheet                          | `sheetName`, `alias?`              | `{ success: true }` on success, or `{ error: string }` on failure |
-| `deleteSheet`   | Delete a sheet                              | `sheetName`, `alias?`              | `{ success: true }` on success, or `{ error: string }` on failure |
-| `deleteSheets`  | Delete multiple sheets                      | `sheetNames`, `alias?`             | `{ success: true }` on success, or `{ error: string }` on failure |
-| `duplicateSheet`| Duplicate a sheet                           | `source`, `target`, `index`, `alias?` | `{ success: true }` on success, or `{ error: string }` on failure |
-| `getLastRow`    | Get the number of the last non-empty row    | `sheet`, `alias?` | The row number, or `{ error: string }` on failure |
-| `upload`        | Upload a file to Google Drive               | `target`, `parentFolder`, `source` | `{ success: true }` on success, or `{ error: string }` on failure |
-| `writeCell`     | Write to a single cell                      | `sheetName`, `cell`, `data`, `alias?` | `{ success: true }` on success, or `{ error: string }` on failure |
-| `writeCells`    | Write to multiple cells                     | `cells`, `alias?`                  | `{ success: true }` on success, or `{ error: string }` on failure |
-| `readCell`      | Read a single cell                          | `sheetName`, `cell`, `alias?`      | `{ value: any }` with the cell value, or `{ error: string }` on failure |
-| `readRange`     | Read a rectangular range                    | `sheet`, `range`, `alias?`         | `{ values: any[][] }` on success, or `{ error: string }` on failure |
-| `writeRange`    | Write a rectangular range                   | `sheet`, `range`, `values`, `alias?` | `{ success: true }` on success, or `{ error: string }` on failure |
-| `clearRange`    | Clear a rectangular range                   | `sheet`, `range`, `alias?`         | `{ success: true }` on success, or `{ error: string }` on failure |
-| `setCellFormat` | Set formatting for a range                  | `sheet`, `range`, `format`, `alias?` | `{ success: true }` on success, or `{ error: string }` on failure |
-| `createChart`   | Create a chart                             | `sheet`, `chart`, `alias?`        | `{ success: true }` on success, or `{ error: string }` on failure |
-| `updateChart`   | Update an existing chart                    | `sheet`, `chartId`, `chart`, `alias?` | `{ success: true }` on success, or `{ error: string }` on failure |
+| Command          | Description                               | Parameters                                   | Callback result on success |
+|------------------|-------------------------------------------|----------------------------------------------|----------------------------|
+| `append`         | Append a row to a sheet                   | `sheet`, `values`, `alias?`                  | `'Message received'`       |
+| `deleteRows`     | Delete rows from a sheet                  | `sheet`, `start`, `end`, `alias?`            | `'Message received'`       |
+| `createSheet`    | Create a new sheet                        | `sheet`, `alias?`                            | `'Message received'`       |
+| `deleteSheet`    | Delete a sheet                            | `sheet`, `alias?`                            | `'Message received'`       |
+| `deleteSheets`   | Delete multiple sheets                    | `sheets`, `alias?`                           | `'Message received'`       |
+| `duplicateSheet` | Duplicate a sheet                         | `source`, `target`, `index`, `alias?`        | `'Message received'`       |
+| `getLastRow`     | Get the number of the last non-empty row  | `sheet`, `alias?`                            | The row number (`0` if the sheet is empty) |
+| `writeCell`      | Write to a single cell                    | `sheet`, `cell`, `value`, `alias?`           | `'Message received'`       |
+| `writeCells`     | Write to multiple cells                   | `cells`, `alias?`                            | `'Message received'`       |
+| `readCell`       | Read a single cell                        | `sheet`, `cell`, `alias?`                    | The cell value itself      |
+| `readRange`      | Read a rectangular range                  | `sheet`, `range`, `alias?`                   | A 2D array of values (`[]` if the range is empty) |
+| `writeRange`     | Write a rectangular range                 | `sheet`, `range`, `values`, `alias?`         | `'Message received'`       |
+| `clearRange`     | Clear a rectangular range                 | `sheet`, `range`, `alias?`                   | `'Message received'`       |
+| `setCellFormat`  | Set formatting for a range                | `sheet`, `range`, `format`, `alias?`         | `'Message received'`       |
+| `createChart`    | Create a chart                            | `sheet`, `chart`, `alias?`                   | `'Message received'`       |
+| `updateChart`    | Update an existing chart                  | `sheet`, `chartId`, `chart`, `alias?`        | `'Message received'`       |
+| `upload`         | Upload a local file to Google Drive       | `source`, `target`, `parentFolder`           | `'Message received'`       |
+
+On failure, every command calls the callback with `{ error: string }`.
 
 ### Result Details
 
-- For most commands, if a callback is provided, it receives an object `{ success: true }` if the operation was successful, or `{ error: string }` if an error occurred.
-- For `readCell`, if a callback is provided, it receives `{ value: any }` with the cell value, or `{ error: string }` if reading failed.
+- Commands that do not return data call the callback with the string `'Message received'` when they succeed.
+- `readCell` returns the raw cell value (for example `'Hello'` or `'42'`), not an object. An empty cell is reported as an error: `{ error: 'No data found' }`.
+- `readRange` returns the values as a 2D array (`[['a', 'b'], ['c', 'd']]`), not wrapped in an object.
+- `getLastRow` returns the row number as a number.
+- Errors are always delivered to the same callback as `{ error: string }`. Check for `result.error` before using the result.
+
+```js
+sendTo('google-spreadsheet.0', 'readCell', { sheet: 'Sheet1', cell: 'A1' }, result => {
+    if (result && result.error) {
+        console.error(result.error);
+        return;
+    }
+    console.log('Cell value:', result);
+});
+```
 
 ### Parameter Details
-- `alias` is optional and refers to the spreadsheet alias if you have multiple spreadsheets configured.
-- For `writeCells`, `cells` is an array of objects: `{ sheetName, cell, data }`.
+
+- `alias` is optional and refers to the alias of a spreadsheet in the instance configuration. If it is omitted, the spreadsheet marked as default is used. If no spreadsheet has the given alias, the adapter logs a warning and uses the default spreadsheet.
+- `sheet` is the name of the tab (sheet) inside the spreadsheet.
+- `cell` must be a single cell in A1 notation, such as `A1` or `AB12`. A sheet prefix (`Sheet1!A1`) is rejected; use `sheet` for the sheet name.
+- For `writeCells`, `cells` is an array of objects: `{ sheet, cell, value }`.
+
+### Deprecated parameter names
+
+Older versions used other parameter names. They are still accepted, but new scripts should use the current names.
+
+| Current name | Deprecated name | Commands |
+|--------------|-----------------|----------|
+| `sheet`      | `sheetName`     | all commands that take a sheet, and the entries of `writeCells.cells` |
+| `values`     | `data`          | `append`, `writeRange` |
+| `value`      | `data`          | `writeCell` and the entries of `writeCells.cells` |
+| `range`      | `cellRange`     | `readRange`, `writeRange`, `clearRange`, `setCellFormat` |
+| `sheets`     | `sheetNames`    | `deleteSheets` |
+| `chartId`    | `id`            | `updateChart` |
+
+`createSheet` and `deleteSheet` also accept the sheet name as a plain string message, and `deleteSheets` accepts a plain array. Both forms log a deprecation warning.
 
 ## Example
 
 ```js
 // Read a cell (with callback)
-sendTo('google-spreadsheet.0', 'readCell', { sheetName: 'Sheet1', cell: 'A1' }, (result) => {
+sendTo('google-spreadsheet.0', 'readCell', { sheet: 'Sheet1', cell: 'A1' }, result => {
     console.log('Cell value:', result);
 });
 
 // Write to a cell (with callback)
-sendTo('google-spreadsheet.0', 'writeCell', { sheetName: 'Sheet1', cell: 'A1', data: 'Hello' }, (result) => {
+sendTo('google-spreadsheet.0', 'writeCell', { sheet: 'Sheet1', cell: 'A1', value: 'Hello' }, result => {
     console.log('Write result:', result);
 });
 
 // Write to a cell (without callback)
-sendTo('google-spreadsheet.0', 'writeCell', { sheetName: 'Sheet1', cell: 'A1', data: 'Hello' });
+sendTo('google-spreadsheet.0', 'writeCell', { sheet: 'Sheet1', cell: 'A1', value: 'Hello' });
 ```
 
 ## Feature Documentation
@@ -82,6 +114,7 @@ For detailed usage and examples of each command, see the following documents:
 - [Set Cell Format](features/set-cell-format.md)
 - [Create Chart](features/create-chart.md)
 - [Update Chart](features/update-chart.md)
+- [Upload](features/upload.md)
 
 ---
 
