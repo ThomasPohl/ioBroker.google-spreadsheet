@@ -46,6 +46,6 @@ Blockly.JavaScript.forBlock['google-spreadsheet.deleteSheets'] = function (block
     const { instance, alias } = getInstanceAndAlias(block);
     const data = Blockly.JavaScript.valueToCode(block, 'SHEET_NAMES', Blockly.JavaScript.ORDER_ATOMIC);
 
-    const statement = `sendTo("google-spreadsheet${instance}", "deleteSheets", {sheet:${data}, alias:"${alias}"})`;
+    const statement = `sendTo("google-spreadsheet${instance}", "deleteSheets", {sheets:${data}, alias:"${alias}"})`;
     return makeAsync(statement);
 };

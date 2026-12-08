@@ -170,6 +170,7 @@ export class SpreadsheetUtils {
                         body: filecontent,
                     },
                     fields: 'id',
+                    supportsAllDrives: true,
                 })
                 .then(() => {
                     this.log.debug('Data successfully uploaded to google spreadsheet');

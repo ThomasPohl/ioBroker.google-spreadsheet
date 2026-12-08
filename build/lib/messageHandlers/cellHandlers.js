@@ -48,10 +48,11 @@ function handleWriteCells(spreadsheet, log, message) {
   const messageData = message.message;
   const cells = messageData.cells;
   const alias = messageData.alias;
-  if (!cells) {
+  if (!Array.isArray(cells) || cells.length === 0) {
     log.error("Missing parameter for writeCells: 'cells'");
     return Promise.reject(new Error("Missing parameters for writeCells"));
   }
+  const normalizedCells = [];
   for (const cellObj of cells) {
     const normalized = (0, import_validation.normalizeLegacyMessage)(cellObj);
     const sheet = (0, import_validation.preferValue)(normalized.sheet, normalized.sheetName);
@@ -64,10 +65,9 @@ function handleWriteCells(spreadsheet, log, message) {
       log.error(`Invalid cell pattern ${normalized.cell}. Expected: A1`);
       return Promise.reject(new Error(`Invalid cell pattern ${normalized.cell}. Expected: A1`));
     }
-    normalized.sheet = sheet;
-    normalized.value = value;
+    normalizedCells.push({ sheet, cell: normalized.cell, value });
   }
-  return spreadsheet.writeCells(cells, alias);
+  return spreadsheet.writeCells(normalizedCells, alias);
 }
 function handleReadCell(spreadsheet, log, message) {
   const messageData = (0, import_validation.normalizeLegacyMessage)(message.message);

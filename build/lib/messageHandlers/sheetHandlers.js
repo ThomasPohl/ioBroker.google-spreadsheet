@@ -48,8 +48,9 @@ function handleDeleteRows(spreadsheet, log, message) {
   return new Promise((resolve, reject) => {
     const messageData = (0, import_validation.normalizeLegacyMessage)(message.message);
     const sheet = (0, import_validation.preferValue)(messageData.sheet, messageData.sheetName);
-    const start = messageData.start;
-    const end = messageData.end;
+    const legacyRows = Array.isArray(messageData.rows) ? messageData.rows : [];
+    const start = (0, import_validation.preferValue)(messageData.start, legacyRows[0]);
+    const end = (0, import_validation.preferValue)(messageData.end, legacyRows[1]);
     const alias = messageData.alias;
     if (!sheet || typeof start !== "number" || typeof end !== "number") {
       log.error("Missing parameters for deleteRows: 'sheet', 'start', 'end'");
@@ -93,7 +94,8 @@ function handleDeleteSheets(spreadsheet, log, message) {
     return spreadsheet.deleteSheets(message.message, null);
   }
   const messageData = (0, import_validation.normalizeLegacyMessage)(message.message);
-  const sheets = (0, import_validation.preferValue)(messageData.sheets, messageData.sheetNames);
+  const legacySheets = Array.isArray(messageData.sheet) ? messageData.sheet : void 0;
+  const sheets = (0, import_validation.preferValue)((0, import_validation.preferValue)(messageData.sheets, messageData.sheetNames), legacySheets);
   const alias = messageData.alias;
   if (!sheets) {
     log.error("Missing parameter for deleteSheets: 'sheets'");
