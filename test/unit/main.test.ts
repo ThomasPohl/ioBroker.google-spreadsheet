@@ -173,6 +173,38 @@ describe('GoogleSpreadsheet', () => {
             expect(instance.sendTo.calledWith('tester', 'writeRange', 'range-ok', callback)).to.be.true;
         });
 
+        it('should send 0 from getLastRow instead of the placeholder text', async () => {
+            const instance = createInstance();
+            const callback = sinon.spy();
+            instance.spreadsheet = { getLastRow: sinon.stub().resolves(0) };
+
+            instance.onMessage({
+                command: 'getLastRow',
+                message: { sheet: 'Sheet1' },
+                from: 'tester',
+                callback,
+            });
+
+            await new Promise(resolve => setImmediate(resolve));
+            expect(instance.sendTo.calledWith('tester', 'getLastRow', 0, callback)).to.be.true;
+        });
+
+        it('should send the placeholder text for commands without a result', async () => {
+            const instance = createInstance();
+            const callback = sinon.spy();
+            instance.spreadsheet = { writeRange: sinon.stub().resolves(undefined) };
+
+            instance.onMessage({
+                command: 'writeRange',
+                message: { sheet: 'Sheet1', range: 'A1', values: [['a']] },
+                from: 'tester',
+                callback,
+            });
+
+            await new Promise(resolve => setImmediate(resolve));
+            expect(instance.sendTo.calledWith('tester', 'writeRange', 'Message received', callback)).to.be.true;
+        });
+
         it('should dispatch setCellFormat and return error callback when validation fails', async () => {
             const instance = createInstance();
             const callback = sinon.spy();

@@ -124,7 +124,8 @@ class GoogleSpreadsheet extends utils.Adapter {
         this.log.debug(import_commandRegistry.COMMAND_REGISTRY[command].logMessage);
         import_commandRegistry.COMMAND_REGISTRY[command].handler(this.spreadsheet, this.log, obj).then((result) => {
           if (obj.callback) {
-            this.sendTo(obj.from, obj.command, result ? result : "Message received", obj.callback);
+            const response = result === void 0 || result === null ? "Message received" : result;
+            this.sendTo(obj.from, obj.command, response, obj.callback);
           }
         }).catch((error) => {
           this.log.error(`Cannot ${obj.command}: ${error}`);
