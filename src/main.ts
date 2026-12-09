@@ -2,6 +2,7 @@ import * as utils from '@iobroker/adapter-core';
 
 import { SpreadsheetUtils } from './lib/google';
 import { COMMAND_REGISTRY } from './lib/commandRegistry';
+import { COMMANDS, HELP } from './lib/help';
 
 /**
  * The adapter class
@@ -104,6 +105,13 @@ class GoogleSpreadsheet extends utils.Adapter {
      */
     private onMessage(obj: ioBroker.Message): void {
         this.log.debug(`Received message: ${JSON.stringify(obj)}`);
+        if (typeof obj === 'object' && obj.command === 'help') {
+            // Description of all commands for AI agents; works without configuration and without a message object.
+            if (obj.callback) {
+                this.sendTo(obj.from, obj.command, { help: HELP, commands: COMMANDS }, obj.callback);
+            }
+            return;
+        }
         if (typeof obj === 'object' && obj.message) {
             if (obj.command && obj.command in COMMAND_REGISTRY) {
                 const command = obj.command as keyof typeof COMMAND_REGISTRY;

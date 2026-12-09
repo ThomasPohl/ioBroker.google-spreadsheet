@@ -34,6 +34,7 @@ module.exports = __toCommonJS(main_exports);
 var utils = __toESM(require("@iobroker/adapter-core"));
 var import_google = require("./lib/google");
 var import_commandRegistry = require("./lib/commandRegistry");
+var import_help = require("./lib/help");
 class GoogleSpreadsheet extends utils.Adapter {
   spreadsheet;
   /**
@@ -118,6 +119,12 @@ class GoogleSpreadsheet extends utils.Adapter {
    */
   onMessage(obj) {
     this.log.debug(`Received message: ${JSON.stringify(obj)}`);
+    if (typeof obj === "object" && obj.command === "help") {
+      if (obj.callback) {
+        this.sendTo(obj.from, obj.command, { help: import_help.HELP, commands: import_help.COMMANDS }, obj.callback);
+      }
+      return;
+    }
     if (typeof obj === "object" && obj.message) {
       if (obj.command && obj.command in import_commandRegistry.COMMAND_REGISTRY) {
         const command = obj.command;
