@@ -6,8 +6,9 @@ process.env.TS_NODE_IGNORE_WARNINGS = "TRUE";
 process.env.TS_NODE_PROJECT = "tsconfig.json";
 // Make ts-node respect the "include" key in tsconfig.json
 process.env.TS_NODE_FILES = "TRUE";
-// Force CommonJS mode
-process.env.TS_NODE_COMPILER_OPTIONS = '{"module":"commonjs"}';
+// TypeScript 7 ships no JavaScript API yet, so ts-node uses the TypeScript 6 API package.
+// CommonJS output follows from module "nodenext" in tsconfig.json, because package.json has no "type": "module".
+process.env.TS_NODE_COMPILER = "@typescript/typescript6";
 
 // Mock @iobroker/adapter-core for unit tests
 const Module = require('module');
