@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "google-spreadsheet",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "news": {
+      "1.2.0": {
+        "en": "Fixed Blockly blocks \"delete rows\" and \"delete sheets\", which were rejected by the adapter\nFixed Blockly block \"create sheet\" with a variable or expression as sheet name\nFixed writeCells with the deprecated fields sheetName/data\nFixed upload to Google Drive (missing Drive permission scope, shared drives)\ngetLastRow returns 0 for an empty sheet instead of 'Message received'\nDocumentation updated to match the actual parameters and results\nAdded the message \"help\": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help",
+        "de": "Blockly-Blöcke „Zeilen löschen“ und „Blätter löschen“ behoben, die der Adapter ablehnte\nBlockly-Block „Blatt erstellen“ mit Variablen oder Ausdruck behoben\nWriteCells mit den veralteten Feldern SheetName/Data behoben\nUpload auf Google Drive behoben (ohne Rechte, geteilte Laufwerke)\nGetLastRow gibt 0 für ein leeres Blatt statt „Nachricht erhalten“\nDokumentation an aktuelle Parameter und Ergebnisse angepasst\nNachricht „help“ hinzugefügt: Beschreibung aller Nachrichten für KI-Agenten (z. B. pi-agent) und common.supportedMessages.Help",
+        "ru": "Исправлены блоки Blockly «удалить строки» и «удалить листы», которые были отклонены адаптером\nИсправлен блок Blockly «создать лист» с переменной или выражением в качестве имени листа\nИсправлена ошибка WriteCells с устаревшими полями SheetName/data\nИсправлена загрузка на Google Drive (отсутствует область разрешений Drive, общие диски)\nGetLastRow возвращает 0 для пустого листа вместо «Сообщение получено»\nДокументация обновлена в соответствии с фактическими параметрами и результатами\nДобавлено сообщение «help»: описание всех сообщений для агентов искусственного интеллекта (например, pi-agent) и common.supportedMessages.help",
+        "pt": "Bloqueios fixos de “excluir linhas” e “excluir folhas”, rejeitadas pelo adaptador\nBloco fixo “criar pasta” com uma variável ou expressão como nome\nWriteCells fixo com os campos obsoletos SheetName/Data\nUpload fixo para o Google Drive (sem permissão, drives compartilhados)\nGetLastRow retorna 0 para uma folha vazia em vez de “Mensagem recebida”\nDocumentação atualizada com parâmetros e resultados reais\nAdicionou a mensagem “help”: uma descrição de todas as mensagens dos agentes de IA (p. ex. pi-agent) e common.supportedMessages.help",
+        "nl": "Opgelost: Blokly-blokken „rijen verwijderen” en „bladen verwijderen”, die door de adapter zijn afgewezen\nBlokkering van „werkblad aanmaken” opgelost met een variabele of expressie als bladnaam\nWriteCells opgelost met de verouderde velden SheetName/data\nUpload naar Google Drive opgelost (Drive-machtigingsbereik ontbreekt, gedeelde schijven)\nGetLastRow geeft als resultaat 0 voor een leeg blad in plaats van 'Bericht ontvangen'\nDocumentatie bijgewerkt om overeen te komen met de werkelijke parameters en resultaten\nHet bericht „help” toegevoegd: een beschrijving van alle berichten voor AI-agenten (bijv. pi-agent) en Common.SupportedMessages.help",
+        "fr": "Blockly bloquait « supprimer des lignes » et des « feuilles », rejetés par l'adaptateur\nCorrection du bloc Blockly « Créer une feuille » avec une variable ou une expression comme nom\nWriteCells a corrigé les champs obsolètes SheetName/Data\nTéléchargement fixe sur Google Drive (accès à Drive non autorisé, lecteurs partagés)\nGetLastRow renvoie 0 pour une feuille vide au lieu de « Message reçu »\nDocumentation mise à jour en fonction des paramètres et des résultats\nAjout du message « help » : description de tous les messages des agents IA (p.ex. pi-agent) et common.supportedMessages.help",
+        "it": "Risolti i blocchi «delete rows» e «delete sheets» di Blockly, rifiutati dall'adattatore\nRisolto il blocco Blockly «crea foglio» con una variabile o espressione\nRisolto WriteCells con i campi obsoleti SheetName/data\nCaricamento fisso su Google Drive (permessi mancanti, unità condivise)\nGetLastRow restituisce 0 per un foglio vuoto e non «Messaggio ricevuto»\nDocumentazione aggiornata ai parametri e ai risultati effettivi\nAggiunto «help»: una descrizione di tutti i messaggi per gli agenti AI (ad es. pi-agent) e common.supportedmessages.help",
+        "es": "Se corrigió que Blockly bloqueara «borrar filas» y «borrar hojas», que el adaptador rechazaba\nBloque fijo «crear hoja» con una variable o expresión como nombre de hoja\nSe corrigió WriteCells con los campos obsoletos SheetName/Data\nSubida fija a Google Drive (falta el permiso de Drive, unidades compartidas)\nGetLastRow devuelve 0 para una hoja vacía en lugar de «Mensaje recibido»\nDocumentación actualizada según los parámetros y resultados reales\nAñadió el mensaje «help»: una descripción de todos los mensajes de los agentes de IA (p. ej. pi-agent) y common.SupportedMessages.Help",
+        "pl": "Naprawiono bloki Blockly „usuń wiersze” i „usuń arkusze”, które zostały odrzucone przez adapter\nNaprawiono blok Blockly „utwórz arkusz” ze zmienną lub wyrażeniem jako nazwą arkusza\nNaprawiono WriteCells z przestarzałymi polami SheetName/Data\nNaprawiono przesyłanie na Dysk Google (brak zakresu uprawnień Dysku, dyski współdzielone)\nGetLastRow zwraca 0 dla pustego arkusza zamiast „Wiadomość odebrana”\nDokumentacja zaktualizowana w celu dopasowania do rzeczywistych parametrów i wyników\nDodano komunikat „help”: opis wszystkich wiadomości dla agentów AI (np. pi-agent) oraz common.supportedMessages.help",
+        "uk": "Виправлені блоки Blockly «видалити рядки» і «видалити аркуші», які були відхилені адаптером\nВиправлений блок Blockly «створити аркуш» зі змінною або виразом як ім'я аркуша\nВиправлені WriteCells із застарілими полями SheetName/Data\nВиправлено завантаження на Google Диск (відсутній обсяг дозволу Диска, спільні диски)\nGetLastRow повертає 0 для порожнього аркуша замість «Повідомлення отримано»\nДокументація оновлена для відповідності фактичним параметрам і результатам\nДодано повідомлення «help»: опис всіх повідомлень для агентів AI (наприклад, pi-agent) та common.supportedMessages.help",
+        "zh-cn": "修复了被适配器拒绝的 Blockly 方块 “删除行” 和 “删除表单”\n修复了Blockly区块使用变量或表达式作为工作表名称的 “创建工作表”\n修复了带有已弃用字段 SheetName/Data 的 WriteCells\n修复了上传到 Google 云端硬盘的问题（缺少云端硬盘权限范围、共享云端硬盘）\ngetLastRow 为空表返回 0 而不是 “已收到消息”\n文档已更新以匹配实际参数和结果\n添加了 “帮助” 消息：对 AI 代理（例如 pi-agent）的所有消息的描述，以及 common.supportedMessages.Help"
+      },
       "1.1.0": {
         "en": "Adapter requires node.js >= 22 now\nAdded getLastRow feature to retrieve the last non-empty row\nAdded range, formatting and chart features: readRange, writeRange, clearRange, setCellFormat, createChart, updateChart",
         "de": "Adapter benötigt jetzt node.js >= 22\nGetLastRow ruft jetzt die letzte nicht leere Zeile ab\nNeue Range-, Formatierungs- und Diagrammfunktionen: ReadRange, ClearRange, SetCellFormat, CreateChart",
@@ -80,19 +93,6 @@
         "pl": "Klucz prywatny jest zapisany i teraz zaszyfrowany",
         "uk": "Приватний ключ збережено в зашифрованому вигляді",
         "zh-cn": "私钥现已加密保存"
-      },
-      "0.3.1": {
-        "en": "Fixed reading cells and added error handling",
-        "de": "Das Lesen von Zellen wurde korrigiert und die Fehlerbehandlung hinzugefügt",
-        "ru": "Исправлено чтение ячеек и добавлена ​​обработка ошибок.",
-        "pt": "Células de leitura corrigidas e tratamento de erros adicionado",
-        "nl": "Vaste leescellen en toegevoegde foutafhandeling",
-        "fr": "Correction des cellules de lecture et ajout de la gestion des erreurs",
-        "it": "Risolte le celle di lettura e aggiunta la gestione degli errori",
-        "es": "Se corrigieron las celdas de lectura y se agregó manejo de errores.",
-        "pl": "Naprawiono odczytywanie komórek i dodano obsługę błędów",
-        "uk": "Виправлено читання клітинок і додано обробку помилок",
-        "zh-cn": "修复了读取单元并添加了错误处理"
       }
     },
     "titleLang": {
