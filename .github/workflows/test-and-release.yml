@@ -43,7 +43,10 @@ jobs:
     strategy:
       matrix:
         node-version: [22.x, 24.x, 26.x]
-        os: [ubuntu-latest, windows-latest]
+        # macOS arm64 hosted runners are capacity constrained and get cancelled,
+        # which breaks PR checks and the dependabot auto-merge. Test macOS only
+        # on pushes (main, tags/releases), not on pull requests.
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest","windows-latest"]' || '["ubuntu-latest","windows-latest","macos-latest"]') }}
 
     steps:
       - uses: ioBroker/testing-action-adapter@v1
