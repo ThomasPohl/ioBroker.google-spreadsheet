@@ -3,6 +3,7 @@ import * as utils from '@iobroker/adapter-core';
 import { SpreadsheetUtils } from './lib/google';
 import { COMMAND_REGISTRY } from './lib/commandRegistry';
 import { COMMANDS, HELP } from './lib/help';
+import { ASYNC_RETRY_POLICY, SYNC_RETRY_POLICY, withRetry } from './lib/retry';
 
 /**
  * The adapter class
@@ -116,8 +117,9 @@ class GoogleSpreadsheet extends utils.Adapter {
             if (obj.command && obj.command in COMMAND_REGISTRY) {
                 const command = obj.command as keyof typeof COMMAND_REGISTRY;
                 this.log.debug(COMMAND_REGISTRY[command].logMessage);
-                COMMAND_REGISTRY[command]
-                    .handler(this.spreadsheet, this.log, obj)
+                // With callback the caller waits for the answer: retry only briefly. Without callback nobody waits.
+                const policy = obj.callback ? SYNC_RETRY_POLICY : ASYNC_RETRY_POLICY;
+                withRetry(() => COMMAND_REGISTRY[command].handler(this.spreadsheet, this.log, obj), policy)
                     .then((result: any) => {
                         if (obj.callback) {
                             // Only commands without a result get the placeholder; keep falsy results such as 0 (getLastRow).
@@ -128,7 +130,13 @@ class GoogleSpreadsheet extends utils.Adapter {
                     .catch((error: Error) => {
                         this.log.error(`Cannot ${obj.command}: ${error}`);
                         if (obj.callback) {
-                            this.sendTo(obj.from, obj.command, { error: error.message }, obj.callback);
+                            const code = (error as any).code;
+                            this.sendTo(
+                                obj.from,
+                                obj.command,
+                                code === undefined ? { error: error.message } : { error: error.message, code },
+                                obj.callback,
+                            );
                         }
                     });
             } else {
