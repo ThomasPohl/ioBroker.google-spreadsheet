@@ -2,7 +2,7 @@
 
 ➡️ See the [sendTo API documentation](../sendTo-API.md) for general usage and all available commands.
 
-The delete-sheets feature deletes several sheets (tabs) from a Google spreadsheet in one request.
+The delete-sheets feature deletes several sheets (tabs) from a Google Sheets spreadsheet in one request.
 
 Used API endpoint: https://developers.google.com/sheets/api/reference/rest/v4/spreadsheets/batchUpdate
 

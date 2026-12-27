@@ -52,11 +52,11 @@ export class SpreadsheetUtils {
                                     },
                                 })
                                 .then(() => {
-                                    this.log.debug('Rows successfully deleted from google spreadsheet');
+                                    this.log.debug('Rows successfully deleted from Google Sheets');
                                     resolve();
                                 })
                                 .catch((error: any) => {
-                                    reject(wrapGoogleError('Error while deleting rows from Google Spreadsheet', error));
+                                    reject(wrapGoogleError('Error while deleting rows from Google Sheets', error));
                                 });
                         } else {
                             reject(new Error('Sheet not found'));
@@ -66,7 +66,7 @@ export class SpreadsheetUtils {
                     }
                 })
                 .catch(error => {
-                    reject(wrapGoogleError('Error while deleting rows from Google Spreadsheet', error));
+                    reject(wrapGoogleError('Error while deleting rows from Google Sheets', error));
                 });
         });
     }
@@ -137,7 +137,7 @@ export class SpreadsheetUtils {
                                     },
                                 })
                                 .then(() => {
-                                    this.log.debug('Data successfully sent to google spreadsheet');
+                                    this.log.debug('Data successfully sent to Google Sheets');
                                     resolve();
                                 })
                                 .catch(error => {
@@ -182,7 +182,7 @@ export class SpreadsheetUtils {
                                     },
                                 })
                                 .then(() => {
-                                    this.log.debug('Data successfully sent to google spreadsheet');
+                                    this.log.debug('Data successfully sent to Google Sheets');
                                     resolve();
                                 })
                                 .catch(error => {
@@ -231,7 +231,7 @@ export class SpreadsheetUtils {
                                     },
                                 })
                                 .then(() => {
-                                    this.log.debug('Sheets successfully deleted from google spreadsheet');
+                                    this.log.debug('Sheets successfully deleted from Google Sheets');
                                     resolve();
                                 })
                                 .catch(error => {
@@ -264,7 +264,7 @@ export class SpreadsheetUtils {
                     },
                 })
                 .then(() => {
-                    this.log.debug('Data successfully sent to google spreadsheet');
+                    this.log.debug('Data successfully sent to Google Sheets');
                     resolve();
                 })
                 .catch(error => {
@@ -316,7 +316,7 @@ export class SpreadsheetUtils {
                     },
                 })
                 .then(() => {
-                    this.log.debug('Cells successfully written to google spreadsheet');
+                    this.log.debug('Cells successfully written to Google Sheets');
                     resolve();
                 })
                 .catch(error => {
@@ -336,7 +336,7 @@ export class SpreadsheetUtils {
                     spreadsheetId,
                 })
                 .then(response => {
-                    this.log.debug('Data successfully retrieved from google spreadsheet');
+                    this.log.debug('Data successfully retrieved from Google Sheets');
                     if (response.data.values && response.data.values.length > 0) {
                         resolve(response.data.values[0][0]);
                     } else {
@@ -344,7 +344,7 @@ export class SpreadsheetUtils {
                     }
                 })
                 .catch(error => {
-                    reject(wrapGoogleError('Error while retrieving data from Google Spreadsheet', error));
+                    reject(wrapGoogleError('Error while retrieving data from Google Sheets', error));
                 });
         });
     }
@@ -360,11 +360,11 @@ export class SpreadsheetUtils {
                     spreadsheetId,
                 })
                 .then(response => {
-                    this.log.debug('Range successfully retrieved from google spreadsheet');
+                    this.log.debug('Range successfully retrieved from Google Sheets');
                     resolve((response.data.values as any[]) ?? []);
                 })
                 .catch(error => {
-                    reject(wrapGoogleError('Error while retrieving range from Google Spreadsheet', error));
+                    reject(wrapGoogleError('Error while retrieving range from Google Sheets', error));
                 });
         });
     }
@@ -389,7 +389,7 @@ export class SpreadsheetUtils {
                     },
                 })
                 .then(() => {
-                    this.log.debug('Range successfully written to google spreadsheet');
+                    this.log.debug('Range successfully written to Google Sheets');
                     resolve();
                 })
                 .catch(error => {
@@ -409,11 +409,11 @@ export class SpreadsheetUtils {
                     requestBody: {},
                 })
                 .then(() => {
-                    this.log.debug('Range successfully cleared from google spreadsheet');
+                    this.log.debug('Range successfully cleared from Google Sheets');
                     resolve();
                 })
                 .catch(error => {
-                    reject(wrapGoogleError('Error while clearing range from Google Spreadsheet', error));
+                    reject(wrapGoogleError('Error while clearing range from Google Sheets', error));
                 });
         });
     }
@@ -473,11 +473,11 @@ export class SpreadsheetUtils {
                     },
                 })
                 .then(() => {
-                    this.log.debug('Cell format successfully updated in google spreadsheet');
+                    this.log.debug('Cell format successfully updated in Google Sheets');
                     resolve();
                 })
                 .catch(error => {
-                    reject(wrapGoogleError('Error while setting cell format in Google Spreadsheet', error));
+                    reject(wrapGoogleError('Error while setting cell format in Google Sheets', error));
                 });
         });
     }
@@ -500,11 +500,11 @@ export class SpreadsheetUtils {
                     },
                 })
                 .then(() => {
-                    this.log.debug('Chart successfully created in google spreadsheet');
+                    this.log.debug('Chart successfully created in Google Sheets');
                     resolve();
                 })
                 .catch(error => {
-                    reject(wrapGoogleError('Error while creating chart in Google Spreadsheet', error));
+                    reject(wrapGoogleError('Error while creating chart in Google Sheets', error));
                 });
         });
     }
@@ -528,11 +528,11 @@ export class SpreadsheetUtils {
                     },
                 })
                 .then(() => {
-                    this.log.debug('Chart successfully updated in google spreadsheet');
+                    this.log.debug('Chart successfully updated in Google Sheets');
                     resolve();
                 })
                 .catch(error => {
-                    reject(wrapGoogleError('Error while updating chart in Google Spreadsheet', error));
+                    reject(wrapGoogleError('Error while updating chart in Google Sheets', error));
                 });
         });
     }
@@ -547,11 +547,11 @@ export class SpreadsheetUtils {
                     spreadsheetId,
                 })
                 .then(response => {
-                    this.log.debug('Last row successfully retrieved from google spreadsheet');
+                    this.log.debug('Last row successfully retrieved from Google Sheets');
                     resolve(response.data.values?.length ?? 0);
                 })
                 .catch(error => {
-                    reject(wrapGoogleError('Error while retrieving the last row from Google Spreadsheet', error));
+                    reject(wrapGoogleError('Error while retrieving the last row from Google Sheets', error));
                 });
         });
     }

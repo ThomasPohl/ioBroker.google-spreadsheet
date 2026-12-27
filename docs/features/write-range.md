@@ -1,7 +1,7 @@
 # Write Range
 
 ➡️ See the [sendTo API documentation](../sendTo-API.md) for general usage and all available commands.
-The write range feature writes a rectangular data block to a Google Sheet.
+The write range feature writes a rectangular data block to a sheet in Google Sheets.
 
 Used API endpoint: https://developers.google.com/sheets/api/reference/rest/v4/spreadsheets.values/update
 

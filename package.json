@@ -1,7 +1,7 @@
 {
   "name": "iobroker.google-spreadsheet",
   "version": "1.2.0",
-  "description": "Adapter for io broker to work with google sheets",
+  "description": "Adapter for io broker to work with Google Sheets",
   "author": {
     "name": "Thomas Pohl",
     "email": "post@thomaspohl.net"

@@ -17,9 +17,9 @@
 **Tests:** </br>
 [![Test and Release](https://github.com/ThomasPohl/ioBroker.google-spreadsheet/actions/workflows/test-and-release.yml/badge.svg)](https://github.com/ThomasPohl/ioBroker.google-spreadsheet/actions/workflows/test-and-release.yml)
 
-## google-spreadsheet adapter for ioBroker
+## Google Sheets adapter for ioBroker
 
-This adapter can be used to automatically interact with google sheets.
+This adapter can be used to automatically interact with Google Sheets.
 
 ## API
 
