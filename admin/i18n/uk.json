@@ -4,7 +4,7 @@
     "Spreadsheets": "Електронні таблиці",
     "defaultSpreadsheetAlias": "За замовчуванням",
     "defaultSpreadsheetAliasHelp": "Установіть це як електронну таблицю за умовчанням",
-    "google-spreadsheet adapter settings": "Налаштування адаптера для google-таблиць",
+    "google-spreadsheet adapter settings": "Налаштування адаптера для Google Sheets",
     "privateKey": "закритий ключ",
     "privateKeyHelp": "Відкрийте завантажений файл закритого ключа та скопіюйте лише ключ, який починається з -----BEGIN PRIVATE KEY-----",
     "serviceAccountEmail": "електронну пошту службового облікового запису",

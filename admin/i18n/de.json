@@ -4,7 +4,7 @@
     "Spreadsheets": "Tabellenkalkulationen",
     "defaultSpreadsheetAlias": "Standard",
     "defaultSpreadsheetAliasHelp": "Legen Sie dies als Standardtabelle fest",
-    "google-spreadsheet adapter settings": "Adaptereinstellungen für Google-Tabelle",
+    "google-spreadsheet adapter settings": "Adaptereinstellungen für Google Sheets",
     "privateKey": "Privater Schlüssel",
     "privateKeyHelp": "Öffnen Sie die heruntergeladene private Schlüsseldatei und kopieren Sie nur den Schlüssel, der mit -----BEGIN PRIVATE KEY----- beginnt.",
     "serviceAccountEmail": "E-Mail-Adresse des Dienstkontos",

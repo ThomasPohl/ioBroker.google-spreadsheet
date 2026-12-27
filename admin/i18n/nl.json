@@ -4,7 +4,7 @@
     "Spreadsheets": "Spreadsheets",
     "defaultSpreadsheetAlias": "Standaard",
     "defaultSpreadsheetAliasHelp": "Stel dit in als het standaardspreadsheet",
-    "google-spreadsheet adapter settings": "Adapterinstellingen voor google-spreadsheet",
+    "google-spreadsheet adapter settings": "Adapterinstellingen voor Google Sheets",
     "privateKey": "prive sleutel",
     "privateKeyHelp": "Open het gedownloade privésleutelbestand en kopieer alleen de sleutel die begint met -----BEGIN PRIVATE KEY-----",
     "serviceAccountEmail": "service rekening",
