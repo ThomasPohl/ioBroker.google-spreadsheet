@@ -4,7 +4,7 @@
     "Spreadsheets": "Arkusze kalkulacyjne",
     "defaultSpreadsheetAlias": "Domyślny",
     "defaultSpreadsheetAliasHelp": "Ustaw to jako domyślny arkusz kalkulacyjny",
-    "google-spreadsheet adapter settings": "Ustawienia adaptera dla arkusza kalkulacyjnego Google",
+    "google-spreadsheet adapter settings": "Ustawienia adaptera dla Google Sheets",
     "privateKey": "prywatny klucz",
     "privateKeyHelp": "Otwórz pobrany plik klucza prywatnego i skopiuj sam klucz, zaczynając od -----BEGIN PRIVATE KEY-----",
     "serviceAccountEmail": "konto usługi",

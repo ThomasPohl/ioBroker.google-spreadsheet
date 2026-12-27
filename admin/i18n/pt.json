@@ -4,7 +4,7 @@
     "Spreadsheets": "Planilhas",
     "defaultSpreadsheetAlias": "Padrão",
     "defaultSpreadsheetAliasHelp": "Defina esta como a planilha padrão",
-    "google-spreadsheet adapter settings": "Configurações do adaptador para planilha do google",
+    "google-spreadsheet adapter settings": "Configurações do adaptador para o Google Sheets",
     "privateKey": "chave privada",
     "privateKeyHelp": "Abra o arquivo de chave privada baixado e copie apenas a chave que começa com -----BEGIN PRIVATE KEY-----",
     "serviceAccountEmail": "conta de serviço",

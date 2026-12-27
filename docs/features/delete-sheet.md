@@ -2,7 +2,7 @@
 
 ➡️ See the [sendTo API documentation](../sendTo-API.md) for general usage and all available commands.
 
-The delete-sheet feature deletes a sheet (tab) from a Google spreadsheet.
+The delete-sheet feature deletes a sheet (tab) from a Google Sheets spreadsheet.
 
 Used API endpoint: https://developers.google.com/sheets/api/reference/rest/v4/spreadsheets/batchUpdate
 

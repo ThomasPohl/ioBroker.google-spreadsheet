@@ -106,20 +106,20 @@
       "es": "Google Sheets",
       "pl": "Google Sheets",
       "uk": "Google Sheets",
-      "zh-cn": "谷歌电子表格"
+      "zh-cn": "Google Sheets"
     },
     "desc": {
-      "en": "This adapter can be used to interact with google sheets.",
+      "en": "This adapter can be used to interact with Google Sheets.",
       "de": "Dieser Adapter kann zur Interaktion mit Google Sheets verwendet werden.",
-      "ru": "Этот адаптер можно использовать для взаимодействия с электронными таблицами Google.",
-      "pt": "Este adaptador pode ser usado para interagir com planilhas do Google.",
+      "ru": "Этот адаптер можно использовать для взаимодействия с Google Sheets.",
+      "pt": "Este adaptador pode ser usado para interagir com o Google Sheets.",
       "nl": "Deze adapter kan worden gebruikt voor interactie met Google Sheets.",
-      "fr": "Cet adaptateur peut être utilisé pour interagir avec les feuilles de calcul Google.",
-      "it": "Questo adattatore può essere utilizzato per interagire con i fogli di calcolo Google.",
-      "es": "Este adaptador se puede utilizar para interactuar con las hojas de cálculo de Google.",
-      "pl": "Ten adapter może być używany do interakcji z arkuszami kalkulacyjnymi Google.",
-      "uk": "Цей адаптер можна використовувати для взаємодії з електронними таблицями Google.",
-      "zh-cn": "该适配器可用于与谷歌电子表格交互。"
+      "fr": "Cet adaptateur peut être utilisé pour interagir avec Google Sheets.",
+      "it": "Questo adattatore può essere utilizzato per interagire con Google Sheets.",
+      "es": "Este adaptador se puede utilizar para interactuar con Google Sheets.",
+      "pl": "Ten adapter może być używany do interakcji z Google Sheets.",
+      "uk": "Цей адаптер можна використовувати для взаємодії з Google Sheets.",
+      "zh-cn": "该适配器可用于与 Google Sheets 交互。"
     },
     "authors": [
       "Thomas Pohl <post@thomaspohl.net>"

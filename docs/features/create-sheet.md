@@ -2,7 +2,7 @@
 
 ➡️ See the [sendTo API documentation](../sendTo-API.md) for general usage and all available commands.
 
-The create-sheet feature adds a new sheet (tab) to a Google spreadsheet.
+The create-sheet feature adds a new sheet (tab) to a Google Sheets spreadsheet.
 
 Used API endpoint: https://developers.google.com/sheets/api/reference/rest/v4/spreadsheets/batchUpdate
 

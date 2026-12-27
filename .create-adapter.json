@@ -3,7 +3,7 @@
     "target": "directory",
     "adapterName": "google-spreadsheet",
     "title": "Google Sheets",
-    "description": "Interact with google sheets",
+    "description": "Interact with Google Sheets",
     "keywords": [
         "google",
         "sheets",
