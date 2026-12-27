@@ -39,11 +39,10 @@ const COMMANDS = [
   { command: "deleteSheets", write: true },
   { command: "duplicateSheet", write: true },
   { command: "createChart", write: true },
-  { command: "updateChart", write: true },
-  { command: "upload", write: true }
+  { command: "updateChart", write: true }
 ];
-const HELP = `ioBroker.google-spreadsheet: reads and writes Google Sheets spreadsheets with a service account and
-uploads files to Google Drive. The instance settings list the spreadsheets, each with an alias; one is the default.
+const HELP = `ioBroker.google-spreadsheet: reads and writes Google Sheets spreadsheets with a service account.
+The instance settings list the spreadsheets, each with an alias; one is the default.
 
 General (sendTo google-spreadsheet.0):
 - Every command takes an object. alias? selects the spreadsheet by its alias; without alias, or with an unknown one,
@@ -86,10 +85,6 @@ Write commands (change the spreadsheet):
   column 0-based, size in pixels. The answer has no chart ID.
 - updateChart {sheet, chartId, chart, alias?}: replaces range, type and labels of an existing chart; fields left
   out go back to their defaults. chartId is a number that the user has to provide.
-- upload {source, target, parentFolder}: uploads a file of the ioBroker host (source = path, e.g.
-  "/opt/iobroker/backups/report.csv") to a Google Drive folder (parentFolder = folder ID from the folder URL) under
-  the name target. No alias. Each call creates a new file. Needs the Drive API and, for a service account, a shared
-  drive; "Service Accounts do not have storage quota" means the folder is in a personal My Drive.
 
 States (google-spreadsheet.0.*): info.connection (true when service account, private key and at least one
 spreadsheet are configured; it does not check access to Google).

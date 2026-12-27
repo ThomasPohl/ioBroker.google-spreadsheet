@@ -156,32 +156,6 @@ export class SpreadsheetUtils {
         });
     }
 
-    public upload(target: string, parentFolder: string, filecontent: any): Promise<void> {
-        const driveapi = this.client.getDriveClient();
-        return new Promise<void>((resolve, reject) => {
-            driveapi.files
-                .create({
-                    requestBody: {
-                        parents: [parentFolder],
-                        name: target,
-                    },
-                    media: {
-                        mimeType: 'application/octet-stream',
-                        body: filecontent,
-                    },
-                    fields: 'id',
-                    supportsAllDrives: true,
-                })
-                .then(() => {
-                    this.log.debug('Data successfully uploaded to google spreadsheet');
-                    resolve();
-                })
-                .catch((error: any) => {
-                    reject(wrapGoogleError('Error while uploading data to Google Spreadsheet', error));
-                });
-        });
-    }
-
     public deleteSheet(title: string, sheetAlias: string | null = null): Promise<void> {
         const sheets = this.init();
         const spreadsheetId = this.getSpreadsheetId(sheetAlias);

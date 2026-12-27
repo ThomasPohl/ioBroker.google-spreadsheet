@@ -32,7 +32,6 @@ const COMMAND_REGISTRY = {
   getLastRow: { handler: import_messageHandlers.handleGetLastRow, logMessage: "get last row" },
   createChart: { handler: import_messageHandlers.handleCreateChart, logMessage: "create chart" },
   updateChart: { handler: import_messageHandlers.handleUpdateChart, logMessage: "update chart" },
-  upload: { handler: import_messageHandlers.handleUpload, logMessage: "upload file" },
   writeCell: { handler: import_messageHandlers.handleWriteCell, logMessage: "write cell" },
   writeCells: { handler: import_messageHandlers.handleWriteCells, logMessage: "write cells" },
   readCell: { handler: import_messageHandlers.handleReadCell, logMessage: "read cell" },

@@ -43,7 +43,6 @@ This adapter can be used to automatically interact with google sheets.
 * [Set cell format](docs/features/set-cell-format.md)
 * [Create chart](docs/features/create-chart.md)
 * [Update chart](docs/features/update-chart.md)
-* [Upload a file to Google Drive](docs/features/upload.md)
 * [Help for AI agents and script authors](docs/features/help.md)
 
 
@@ -117,7 +116,7 @@ https://docs.google.com/spreadsheets/d/SPREADSHEET_ID/edit
 
 `sendTo('google-spreadsheet.0', 'help', {})` answers `{ help, commands }`: `help` describes the commands with their
 parameters and results in English, for AI agents (e.g. ioBroker.pi-agent) and script authors; `commands` lists every
-command with `write` (`true` when it changes the spreadsheet or Google Drive). See [Help](docs/features/help.md).
+command with `write` (`true` when it changes the spreadsheet). See [Help](docs/features/help.md).
 
 ### Blockly
 
@@ -141,6 +140,12 @@ Make sure the Service Account has adequate permissions to write to the spreadshe
 - (Thomas Pohl) Transient Google errors (429, 500, 502, 503, 504) are retried with exponential backoff; calls with callback wait only briefly, calls without callback retry for longer (#617)
 - (Thomas Pohl) Error messages contain hints for common problems (403, 404, 429, invalid range); errors carry an additional `code` field
 -->
+### **WORK IN PROGRESS**
+- (Thomas Pohl) Requests to the Google API have a timeout of 30 seconds
+- (Thomas Pohl) Removed the `upload` message (Google Drive); this is covered by the new google-drive adapter
+- (Thomas Pohl) Fixed a startup error if no spreadsheets are configured
+- (Thomas Pohl) Added missing translations and removed unused translation keys
+
 ### 1.2.0 (2026-12-19)
 - (Thomas Pohl) Fixed Blockly blocks "delete rows" and "delete sheets", which were rejected by the adapter
 - (Thomas Pohl) Fixed Blockly block "create sheet" with a variable or expression as sheet name

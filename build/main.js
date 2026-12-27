@@ -35,6 +35,7 @@ var utils = __toESM(require("@iobroker/adapter-core"));
 var import_google = require("./lib/google");
 var import_commandRegistry = require("./lib/commandRegistry");
 var import_help = require("./lib/help");
+var import_retry = require("./lib/retry");
 class GoogleSpreadsheet extends utils.Adapter {
   spreadsheet;
   /**
@@ -73,7 +74,7 @@ class GoogleSpreadsheet extends utils.Adapter {
    */
   async onReady() {
     this.migrateSpreadhseetIdToTableIfNeeded();
-    if (this.config.privateKey && this.config.serviceAccountEmail && this.config.spreadsheets.length > 0) {
+    if (this.config.privateKey && this.config.serviceAccountEmail && (this.config.spreadsheets?.length ?? 0) > 0) {
       await this.setState("info.connection", true, true);
       this.log.info("Google-spreadsheet adapter configured");
     } else {
@@ -129,7 +130,8 @@ class GoogleSpreadsheet extends utils.Adapter {
       if (obj.command && obj.command in import_commandRegistry.COMMAND_REGISTRY) {
         const command = obj.command;
         this.log.debug(import_commandRegistry.COMMAND_REGISTRY[command].logMessage);
-        import_commandRegistry.COMMAND_REGISTRY[command].handler(this.spreadsheet, this.log, obj).then((result) => {
+        const policy = obj.callback ? import_retry.SYNC_RETRY_POLICY : import_retry.ASYNC_RETRY_POLICY;
+        (0, import_retry.withRetry)(() => import_commandRegistry.COMMAND_REGISTRY[command].handler(this.spreadsheet, this.log, obj), policy).then((result) => {
           if (obj.callback) {
             const response = result === void 0 || result === null ? "Message received" : result;
             this.sendTo(obj.from, obj.command, response, obj.callback);
@@ -137,7 +139,13 @@ class GoogleSpreadsheet extends utils.Adapter {
         }).catch((error) => {
           this.log.error(`Cannot ${obj.command}: ${error}`);
           if (obj.callback) {
-            this.sendTo(obj.from, obj.command, { error: error.message }, obj.callback);
+            const code = error.code;
+            this.sendTo(
+              obj.from,
+              obj.command,
+              code === void 0 ? { error: error.message } : { error: error.message, code },
+              obj.callback
+            );
           }
         });
       } else {

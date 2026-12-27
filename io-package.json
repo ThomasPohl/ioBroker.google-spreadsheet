@@ -165,6 +165,7 @@
   },
   "native": {
     "spreadsheetId": "",
+    "spreadsheets": [],
     "serviceAccountEmail": "",
     "privateKey": ""
   },
@@ -189,7 +190,9 @@
           "fr": "Connecté au serveur Google",
           "it": "Collegato al server Google",
           "es": "Conectado al servidor Google",
-          "pl": "Łączy się z serwerem Google"
+          "pl": "Łączy się z serwerem Google",
+          "uk": "Підключення до сервера Google",
+          "zh-cn": "连接到 Google 服务器"
         },
         "type": "boolean",
         "role": "indicator.connected",

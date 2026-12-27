@@ -18,4 +18,3 @@ export {
     handleClearRange,
     handleSetCellFormat,
 } from './cellHandlers';
-export { handleUpload } from './uploadHandlers';
