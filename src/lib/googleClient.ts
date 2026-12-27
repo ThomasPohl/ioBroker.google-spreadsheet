@@ -1,9 +1,11 @@
 import { google } from 'googleapis';
 import type { sheets_v4 } from 'googleapis/build/src/apis/sheets/v4';
 
+/** Timeout for a single request to the Google API in ms */
+export const GOOGLE_REQUEST_TIMEOUT_MS = 30000;
+
 export class GoogleClient {
     private sheetsClient: sheets_v4.Sheets | null = null;
-    private driveClient: any = null;
 
     public constructor(
         private readonly config: ioBroker.AdapterConfig,
@@ -19,24 +21,9 @@ export class GoogleClient {
                 },
                 scopes: ['https://www.googleapis.com/auth/spreadsheets'],
             });
-            this.sheetsClient = google.sheets({ version: 'v4', auth });
+            this.sheetsClient = google.sheets({ version: 'v4', auth, timeout: GOOGLE_REQUEST_TIMEOUT_MS });
         }
         return this.sheetsClient;
-    }
-
-    public getDriveClient(): any {
-        if (!this.driveClient) {
-            const auth = new google.auth.GoogleAuth({
-                credentials: {
-                    client_email: this.config.serviceAccountEmail,
-                    private_key: this.formatPrivateKey(this.config.privateKey),
-                },
-                // drive.files.create needs a Drive scope; the spreadsheets scope is not sufficient.
-                scopes: ['https://www.googleapis.com/auth/drive'],
-            });
-            this.driveClient = google.drive({ version: 'v3', auth });
-        }
-        return this.driveClient;
     }
 
     public getSpreadsheetId(sheetAlias: string | null): string {

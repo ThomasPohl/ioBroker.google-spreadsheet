@@ -33,7 +33,6 @@ sendTo('google-spreadsheet.<instance>', <command>, <message>[, callback]);
 | `setCellFormat`  | Set formatting for a range                | `sheet`, `range`, `format`, `alias?`         | `'Message received'`       |
 | `createChart`    | Create a chart                            | `sheet`, `chart`, `alias?`                   | `'Message received'`       |
 | `updateChart`    | Update an existing chart                  | `sheet`, `chartId`, `chart`, `alias?`        | `'Message received'`       |
-| `upload`         | Upload a local file to Google Drive       | `source`, `target`, `parentFolder`           | `'Message received'`       |
 | `help`           | Describe all commands for AI agents       | none (`{}`)                                  | `{ help, commands }`       |
 
 On failure, every command calls the callback with `{ error: string, code?: number }`. `code` is the HTTP status of the Google API, if available.
@@ -123,7 +122,6 @@ For detailed usage and examples of each command, see the following documents:
 - [Set Cell Format](features/set-cell-format.md)
 - [Create Chart](features/create-chart.md)
 - [Update Chart](features/update-chart.md)
-- [Upload](features/upload.md)
 - [Help for AI agents](features/help.md)
 
 ---

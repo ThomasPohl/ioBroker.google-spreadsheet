@@ -30,6 +30,8 @@ class SpreadsheetUtils {
     this.log = log;
     this.client = new import_googleClient.GoogleClient(config, log);
   }
+  config;
+  log;
   client;
   init() {
     return this.client.getSheetsClient();
@@ -62,10 +64,10 @@ class SpreadsheetUtils {
                 ]
               }
             }).then(() => {
-              this.log.debug("Rows successfully deleted from google spreadsheet");
+              this.log.debug("Rows successfully deleted from Google Sheets");
               resolve();
             }).catch((error) => {
-              reject((0, import_errors.wrapGoogleError)("Error while deleting rows from Google Spreadsheet", error));
+              reject((0, import_errors.wrapGoogleError)("Error while deleting rows from Google Sheets", error));
             });
           } else {
             reject(new Error("Sheet not found"));
@@ -74,7 +76,7 @@ class SpreadsheetUtils {
           reject(new Error("No sheets found in spreadsheet"));
         }
       }).catch((error) => {
-        reject((0, import_errors.wrapGoogleError)("Error while deleting rows from Google Spreadsheet", error));
+        reject((0, import_errors.wrapGoogleError)("Error while deleting rows from Google Sheets", error));
       });
     });
   }
@@ -131,7 +133,7 @@ class SpreadsheetUtils {
                 ]
               }
             }).then(() => {
-              this.log.debug("Data successfully sent to google spreadsheet");
+              this.log.debug("Data successfully sent to Google Sheets");
               resolve();
             }).catch((error) => {
               reject((0, import_errors.wrapGoogleError)("Error while duplicating sheet", error));
@@ -144,28 +146,6 @@ class SpreadsheetUtils {
         }
       }).catch((error) => {
         reject((0, import_errors.wrapGoogleError)("Error while duplicating sheet", error));
-      });
-    });
-  }
-  upload(target, parentFolder, filecontent) {
-    const driveapi = this.client.getDriveClient();
-    return new Promise((resolve, reject) => {
-      driveapi.files.create({
-        requestBody: {
-          parents: [parentFolder],
-          name: target
-        },
-        media: {
-          mimeType: "application/octet-stream",
-          body: filecontent
-        },
-        fields: "id",
-        supportsAllDrives: true
-      }).then(() => {
-        this.log.debug("Data successfully uploaded to google spreadsheet");
-        resolve();
-      }).catch((error) => {
-        reject((0, import_errors.wrapGoogleError)("Error while uploading data to Google Spreadsheet", error));
       });
     });
   }
@@ -191,7 +171,7 @@ class SpreadsheetUtils {
                 ]
               }
             }).then(() => {
-              this.log.debug("Data successfully sent to google spreadsheet");
+              this.log.debug("Data successfully sent to Google Sheets");
               resolve();
             }).catch((error) => {
               reject((0, import_errors.wrapGoogleError)("Error while deleting sheet", error));
@@ -233,7 +213,7 @@ class SpreadsheetUtils {
                 requests
               }
             }).then(() => {
-              this.log.debug("Sheets successfully deleted from google spreadsheet");
+              this.log.debug("Sheets successfully deleted from Google Sheets");
               resolve();
             }).catch((error) => {
               reject((0, import_errors.wrapGoogleError)("Error while deleting sheets", error));
@@ -261,7 +241,7 @@ class SpreadsheetUtils {
           values: this.prepareValues(data)
         }
       }).then(() => {
-        this.log.debug("Data successfully sent to google spreadsheet");
+        this.log.debug("Data successfully sent to Google Sheets");
         resolve();
       }).catch((error) => {
         reject((0, import_errors.wrapGoogleError)("Error while appending data", error));
@@ -304,7 +284,7 @@ class SpreadsheetUtils {
           data
         }
       }).then(() => {
-        this.log.debug("Cells successfully written to google spreadsheet");
+        this.log.debug("Cells successfully written to Google Sheets");
         resolve();
       }).catch((error) => {
         reject((0, import_errors.wrapGoogleError)("Error while writing cells", error));
@@ -320,14 +300,14 @@ class SpreadsheetUtils {
         range: `${sheetName}!${normalizedCell}`,
         spreadsheetId
       }).then((response) => {
-        this.log.debug("Data successfully retrieved from google spreadsheet");
+        this.log.debug("Data successfully retrieved from Google Sheets");
         if (response.data.values && response.data.values.length > 0) {
           resolve(response.data.values[0][0]);
         } else {
           reject(new Error("No data found"));
         }
       }).catch((error) => {
-        reject((0, import_errors.wrapGoogleError)("Error while retrieving data from Google Spreadsheet", error));
+        reject((0, import_errors.wrapGoogleError)("Error while retrieving data from Google Sheets", error));
       });
     });
   }
@@ -340,11 +320,10 @@ class SpreadsheetUtils {
         range: fullRange,
         spreadsheetId
       }).then((response) => {
-        var _a;
-        this.log.debug("Range successfully retrieved from google spreadsheet");
-        resolve((_a = response.data.values) != null ? _a : []);
+        this.log.debug("Range successfully retrieved from Google Sheets");
+        resolve(response.data.values ?? []);
       }).catch((error) => {
-        reject((0, import_errors.wrapGoogleError)("Error while retrieving range from Google Spreadsheet", error));
+        reject((0, import_errors.wrapGoogleError)("Error while retrieving range from Google Sheets", error));
       });
     });
   }
@@ -361,7 +340,7 @@ class SpreadsheetUtils {
           values: normalizedValues
         }
       }).then(() => {
-        this.log.debug("Range successfully written to google spreadsheet");
+        this.log.debug("Range successfully written to Google Sheets");
         resolve();
       }).catch((error) => {
         reject((0, import_errors.wrapGoogleError)("Error while writing range", error));
@@ -377,10 +356,10 @@ class SpreadsheetUtils {
         range: this.buildRange(sheetName, range),
         requestBody: {}
       }).then(() => {
-        this.log.debug("Range successfully cleared from google spreadsheet");
+        this.log.debug("Range successfully cleared from Google Sheets");
         resolve();
       }).catch((error) => {
-        reject((0, import_errors.wrapGoogleError)("Error while clearing range from Google Spreadsheet", error));
+        reject((0, import_errors.wrapGoogleError)("Error while clearing range from Google Sheets", error));
       });
     });
   }
@@ -430,10 +409,10 @@ class SpreadsheetUtils {
           ]
         }
       }).then(() => {
-        this.log.debug("Cell format successfully updated in google spreadsheet");
+        this.log.debug("Cell format successfully updated in Google Sheets");
         resolve();
       }).catch((error) => {
-        reject((0, import_errors.wrapGoogleError)("Error while setting cell format in Google Spreadsheet", error));
+        reject((0, import_errors.wrapGoogleError)("Error while setting cell format in Google Sheets", error));
       });
     });
   }
@@ -449,10 +428,10 @@ class SpreadsheetUtils {
           requests: [request]
         }
       }).then(() => {
-        this.log.debug("Chart successfully created in google spreadsheet");
+        this.log.debug("Chart successfully created in Google Sheets");
         resolve();
       }).catch((error) => {
-        reject((0, import_errors.wrapGoogleError)("Error while creating chart in Google Spreadsheet", error));
+        reject((0, import_errors.wrapGoogleError)("Error while creating chart in Google Sheets", error));
       });
     });
   }
@@ -468,10 +447,10 @@ class SpreadsheetUtils {
           requests: [request]
         }
       }).then(() => {
-        this.log.debug("Chart successfully updated in google spreadsheet");
+        this.log.debug("Chart successfully updated in Google Sheets");
         resolve();
       }).catch((error) => {
-        reject((0, import_errors.wrapGoogleError)("Error while updating chart in Google Spreadsheet", error));
+        reject((0, import_errors.wrapGoogleError)("Error while updating chart in Google Sheets", error));
       });
     });
   }
@@ -483,11 +462,10 @@ class SpreadsheetUtils {
         range: sheetName,
         spreadsheetId
       }).then((response) => {
-        var _a, _b;
-        this.log.debug("Last row successfully retrieved from google spreadsheet");
-        resolve((_b = (_a = response.data.values) == null ? void 0 : _a.length) != null ? _b : 0);
+        this.log.debug("Last row successfully retrieved from Google Sheets");
+        resolve(response.data.values?.length ?? 0);
       }).catch((error) => {
-        reject((0, import_errors.wrapGoogleError)("Error while retrieving the last row from Google Spreadsheet", error));
+        reject((0, import_errors.wrapGoogleError)("Error while retrieving the last row from Google Sheets", error));
       });
     });
   }
@@ -510,7 +488,6 @@ class SpreadsheetUtils {
     return [[values]];
   }
   normalizeColor(color) {
-    var _a, _b, _c, _d;
     if (typeof color === "string" && color.startsWith("#")) {
       const hex = color.replace("#", "");
       const normalized = hex.length === 3 ? hex.split("").map((ch) => ch + ch).join("") : hex;
@@ -521,10 +498,10 @@ class SpreadsheetUtils {
     }
     if (typeof color === "object" && color !== null) {
       return {
-        red: Number((_a = color.red) != null ? _a : 0),
-        green: Number((_b = color.green) != null ? _b : 0),
-        blue: Number((_c = color.blue) != null ? _c : 0),
-        alpha: Number((_d = color.alpha) != null ? _d : 1)
+        red: Number(color.red ?? 0),
+        green: Number(color.green ?? 0),
+        blue: Number(color.blue ?? 0),
+        alpha: Number(color.alpha ?? 1)
       };
     }
     return { red: 0, green: 0, blue: 0, alpha: 1 };
@@ -554,10 +531,9 @@ class SpreadsheetUtils {
     return value - 1;
   }
   async getSheetIdByName(sheetName, spreadsheetId) {
-    var _a;
     const sheets = this.init();
     const spreadsheet = await sheets.spreadsheets.get({ spreadsheetId });
-    const sheet = (_a = spreadsheet.data.sheets) == null ? void 0 : _a.find((item) => item.properties && item.properties.title === sheetName);
+    const sheet = spreadsheet.data.sheets?.find((item) => item.properties && item.properties.title === sheetName);
     if (!sheet || !sheet.properties || sheet.properties.sheetId === void 0 || sheet.properties.sheetId === null) {
       throw new Error(`Sheet not found: ${sheetName}`);
     }
@@ -575,7 +551,6 @@ class SpreadsheetUtils {
     };
   }
   buildChartRequest(sheetId, chartConfig, operation, chartId) {
-    var _a, _b, _c, _d;
     const chartType = this.normalizeChartType(chartConfig.chartType || "line");
     const range = this.parseA1Range(chartConfig.range || "A1:B2");
     const spec = {
@@ -634,13 +609,13 @@ class SpreadsheetUtils {
           overlayPosition: {
             anchorCell: {
               sheetId,
-              rowIndex: Number((_a = position.row) != null ? _a : 0),
-              columnIndex: Number((_b = position.column) != null ? _b : 0)
+              rowIndex: Number(position.row ?? 0),
+              columnIndex: Number(position.column ?? 0)
             },
             offsetXPixels: 0,
             offsetYPixels: 0,
-            widthPixels: Number((_c = position.width) != null ? _c : 640),
-            heightPixels: Number((_d = position.height) != null ? _d : 360)
+            widthPixels: Number(position.width ?? 640),
+            heightPixels: Number(position.height ?? 360)
           }
         }
       }
@@ -650,7 +625,7 @@ class SpreadsheetUtils {
     }
     return {
       updateChartSpec: {
-        chartId: Number(chartId != null ? chartId : 0),
+        chartId: Number(chartId ?? 0),
         spec
       }
     };

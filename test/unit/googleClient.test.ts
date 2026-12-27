@@ -1,7 +1,7 @@
 import { expect } from 'chai';
 import sinon from 'sinon';
 import { google } from 'googleapis';
-import { GoogleClient } from '../../src/lib/googleClient';
+import { GoogleClient, GOOGLE_REQUEST_TIMEOUT_MS } from '../../src/lib/googleClient';
 
 describe('GoogleClient', () => {
     const config: any = {
@@ -13,17 +13,17 @@ describe('GoogleClient', () => {
 
     afterEach(() => sinon.restore());
 
+    it('sets a request timeout on the Sheets client', () => {
+        sinon.stub(google.auth, 'GoogleAuth').returns({} as any);
+        const sheetsStub = sinon.stub(google, 'sheets').returns({} as any);
+        new GoogleClient(config, log).getSheetsClient();
+        expect(sheetsStub.firstCall.args[0].timeout).to.equal(GOOGLE_REQUEST_TIMEOUT_MS);
+    });
+
     it('requests the spreadsheets scope for the Sheets client', () => {
         const authStub = sinon.stub(google.auth, 'GoogleAuth').returns({} as any);
         sinon.stub(google, 'sheets').returns({} as any);
         new GoogleClient(config, log).getSheetsClient();
         expect(authStub.firstCall.args[0].scopes).to.deep.equal(['https://www.googleapis.com/auth/spreadsheets']);
-    });
-
-    it('requests a Drive scope for the Drive client used by upload', () => {
-        const authStub = sinon.stub(google.auth, 'GoogleAuth').returns({} as any);
-        sinon.stub(google, 'drive').returns({} as any);
-        new GoogleClient(config, log).getDriveClient();
-        expect(authStub.firstCall.args[0].scopes).to.deep.equal(['https://www.googleapis.com/auth/drive']);
     });
 });

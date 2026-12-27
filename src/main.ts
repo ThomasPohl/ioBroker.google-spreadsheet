@@ -54,7 +54,7 @@ class GoogleSpreadsheet extends utils.Adapter {
         // Initialize your adapter here
         this.migrateSpreadhseetIdToTableIfNeeded();
 
-        if (this.config.privateKey && this.config.serviceAccountEmail && this.config.spreadsheets.length > 0) {
+        if (this.config.privateKey && this.config.serviceAccountEmail && (this.config.spreadsheets?.length ?? 0) > 0) {
             await this.setState('info.connection', true, true);
             this.log.info('Google-spreadsheet adapter configured');
         } else {

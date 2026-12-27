@@ -137,12 +137,11 @@ function handleCreateChart(spreadsheet, log, message) {
   return spreadsheet.createChart(sheet, chart, alias);
 }
 function handleUpdateChart(spreadsheet, log, message) {
-  var _a;
   const messageData = (0, import_validation.normalizeLegacyMessage)(message.message);
   const sheet = (0, import_validation.preferValue)(messageData.sheet, messageData.sheetName);
   const chart = messageData.chart || messageData;
   const alias = messageData.alias;
-  const chartId = (_a = messageData.chartId) != null ? _a : messageData.id;
+  const chartId = messageData.chartId ?? messageData.id;
   if (!sheet || !chart.range || chartId === void 0) {
     log.error("Missing parameters for updateChart: 'sheet', 'chart.range', 'chartId'");
     return Promise.reject(new Error("Missing parameters for updateChart"));

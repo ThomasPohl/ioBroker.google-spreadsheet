@@ -31,7 +31,6 @@ __export(messageHandlers_exports, {
   handleReadRange: () => import_cellHandlers.handleReadRange,
   handleSetCellFormat: () => import_cellHandlers.handleSetCellFormat,
   handleUpdateChart: () => import_sheetHandlers.handleUpdateChart,
-  handleUpload: () => import_uploadHandlers.handleUpload,
   handleWriteCell: () => import_cellHandlers.handleWriteCell,
   handleWriteCells: () => import_cellHandlers.handleWriteCells,
   handleWriteRange: () => import_cellHandlers.handleWriteRange
@@ -39,7 +38,6 @@ __export(messageHandlers_exports, {
 module.exports = __toCommonJS(messageHandlers_exports);
 var import_sheetHandlers = require("./sheetHandlers");
 var import_cellHandlers = require("./cellHandlers");
-var import_uploadHandlers = require("./uploadHandlers");
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
   handleAppend,
@@ -55,7 +53,6 @@ var import_uploadHandlers = require("./uploadHandlers");
   handleReadRange,
   handleSetCellFormat,
   handleUpdateChart,
-  handleUpload,
   handleWriteCell,
   handleWriteCells,
   handleWriteRange

@@ -18,17 +18,20 @@ var __copyProps = (to, from, except, desc) => {
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 var googleClient_exports = {};
 __export(googleClient_exports, {
+  GOOGLE_REQUEST_TIMEOUT_MS: () => GOOGLE_REQUEST_TIMEOUT_MS,
   GoogleClient: () => GoogleClient
 });
 module.exports = __toCommonJS(googleClient_exports);
 var import_googleapis = require("googleapis");
+const GOOGLE_REQUEST_TIMEOUT_MS = 3e4;
 class GoogleClient {
   constructor(config, log) {
     this.config = config;
     this.log = log;
   }
+  config;
+  log;
   sheetsClient = null;
-  driveClient = null;
   getSheetsClient() {
     if (!this.sheetsClient) {
       const auth = new import_googleapis.google.auth.GoogleAuth({
@@ -38,34 +41,19 @@ class GoogleClient {
         },
         scopes: ["https://www.googleapis.com/auth/spreadsheets"]
       });
-      this.sheetsClient = import_googleapis.google.sheets({ version: "v4", auth });
+      this.sheetsClient = import_googleapis.google.sheets({ version: "v4", auth, timeout: GOOGLE_REQUEST_TIMEOUT_MS });
     }
     return this.sheetsClient;
   }
-  getDriveClient() {
-    if (!this.driveClient) {
-      const auth = new import_googleapis.google.auth.GoogleAuth({
-        credentials: {
-          client_email: this.config.serviceAccountEmail,
-          private_key: this.formatPrivateKey(this.config.privateKey)
-        },
-        // drive.files.create needs a Drive scope; the spreadsheets scope is not sufficient.
-        scopes: ["https://www.googleapis.com/auth/drive"]
-      });
-      this.driveClient = import_googleapis.google.drive({ version: "v3", auth });
-    }
-    return this.driveClient;
-  }
   getSpreadsheetId(sheetAlias) {
-    var _a, _b;
     if (sheetAlias) {
-      const sheet = (_a = this.config.spreadsheets) == null ? void 0 : _a.find((s) => s.alias === sheetAlias);
+      const sheet = this.config.spreadsheets?.find((s) => s.alias === sheetAlias);
       if (sheet) {
         return sheet.spreadsheetId;
       }
       this.log.warn(`No spreadsheet found for alias ${sheetAlias}, using default spreadsheetId`);
     }
-    const defaultSheet = (_b = this.config.spreadsheets) == null ? void 0 : _b.find((s) => s.isDefault);
+    const defaultSheet = this.config.spreadsheets?.find((s) => s.isDefault);
     if (defaultSheet) {
       return defaultSheet.spreadsheetId;
     }
@@ -80,6 +68,7 @@ class GoogleClient {
 }
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
+  GOOGLE_REQUEST_TIMEOUT_MS,
   GoogleClient
 });
 //# sourceMappingURL=googleClient.js.map
