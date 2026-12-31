@@ -179,7 +179,7 @@ Make sure the Service Account has adequate permissions to write to the spreadshe
 
 ## License
 
-Copyright (c) 2024-2026 Thomas Pohl <post@thomaspohl.net>
+Copyright (c) 2024-2027 Thomas Pohl <post@thomaspohl.net>
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
