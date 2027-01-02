@@ -1,8 +1,9 @@
-# No dot-directories except github/vscode
+# No dot-directories except github/vscode/devcontainer/claude
 .*/
 !.vscode/
 !.github/
 !.devcontainer/
+!.claude/
 
 *.code-workspace
 node_modules
