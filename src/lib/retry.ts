@@ -42,21 +42,19 @@ export function computeDelay(policy: RetryPolicy, retryNumber: number, error: an
     return Math.max(exponential + jitter, retryAfterMs ?? 0);
 }
 
-const defaultSleep = (ms: number): Promise<void> => new Promise(resolve => setTimeout(resolve, ms));
-
 /**
  * Runs fn and repeats it on transient errors (429, 5xx) with exponential backoff and jitter.
  * Stops retrying when a single wait or the total wait would exceed the policy limits.
  *
  * @param fn Operation to run
  * @param policy Retry limits
- * @param sleep Waiting function (injectable for tests)
+ * @param sleep Waiting function; in the adapter it wraps this.setTimeout so that timers are cleared on unload
  * @param random Random source for jitter (injectable for tests)
  */
 export async function withRetry<T>(
     fn: () => Promise<T>,
     policy: RetryPolicy,
-    sleep: (ms: number) => Promise<void> = defaultSleep,
+    sleep: (ms: number) => Promise<void>,
     random: () => number = Math.random,
 ): Promise<T> {
     let waited = 0;
