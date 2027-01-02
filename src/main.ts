@@ -119,7 +119,11 @@ class GoogleSpreadsheet extends utils.Adapter {
                 this.log.debug(COMMAND_REGISTRY[command].logMessage);
                 // With callback the caller waits for the answer: retry only briefly. Without callback nobody waits.
                 const policy = obj.callback ? SYNC_RETRY_POLICY : ASYNC_RETRY_POLICY;
-                withRetry(() => COMMAND_REGISTRY[command].handler(this.spreadsheet, this.log, obj), policy)
+                withRetry(
+                    () => COMMAND_REGISTRY[command].handler(this.spreadsheet, this.log, obj),
+                    policy,
+                    ms => new Promise<void>(resolve => this.setTimeout(resolve, ms)),
+                )
                     .then((result: any) => {
                         if (obj.callback) {
                             // Only commands without a result get the placeholder; keep falsy results such as 0 (getLastRow).
